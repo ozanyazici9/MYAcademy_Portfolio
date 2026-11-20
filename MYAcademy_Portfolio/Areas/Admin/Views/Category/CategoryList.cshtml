@@ -1,0 +1,63 @@
+﻿@model List<Category>
+
+@{
+    ViewData["Title"] = "Kategori Listesi";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card border-0">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="card-sub">
+                                Kategoriler ile ilgili işlemleri aşağıdaki panelden yapabilirsiniz.
+                            </div>
+                            <a asp-area="Admin" asp-controller="Category" asp-action="CreateCategory"
+                               class="btn btn-accent d-inline-flex align-items-center gap-2">
+                                <i class="bi bi-plus-lg"></i>
+                                Yeni Kategori Girişi
+                            </a>
+                        </div>
+                        <table class="table table mt-3">
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Kategori Adı</th>
+                                    <th scope="col">Projeler</th>
+                                    <th scope="col">Güncelle</th>
+                                    <th scope="col">Sil</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@item.CategoryId</td>
+                                        <td>@item.CategoryName</td>
+                                        <td>
+                                            <div class="d-flex flex-wrap gap-1">
+                                                @foreach (var prj in item.Projects)
+                                                {
+                                                    <span class="badge bg-primary">@prj.ProjectName</span>
+                                                }
+                                            </div>
+                                        </td>
+                                        <td><a asp-area="Admin" asp-controller="Category" asp-action="UpdateCategory"
+                                            asp-route-id="@item.CategoryId" class="btn btn-outline-warning">Güncelle</a>
+                                        </td>
+                                        <td><a asp-area="Admin" asp-controller="Category" asp-action="DeleteCategory"
+                                            asp-route-id="@item.CategoryId" class="btn btn-delete btn-outline-danger">Sil</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

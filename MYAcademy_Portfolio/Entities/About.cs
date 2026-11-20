@@ -2,7 +2,7 @@
 
 namespace MYAcademy_Portfolio.Entities;
 
-public class About
+public class About : BaseEntity
 {
     public int AboutId { get; set; }
 

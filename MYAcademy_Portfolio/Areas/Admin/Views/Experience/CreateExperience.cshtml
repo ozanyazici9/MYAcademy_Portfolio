@@ -1,10 +1,13 @@
 ﻿@model Experience
 
 @{
-    ViewData["Title"] = "Create Experience";
+    ViewData["Title"] = "Deneyim Ekle";
     Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 
     var workTypes = new List<string> { "Tam Zamanlı", "Yarı Zamanlı", "Staj", "Freelance", "Uzaktan", "Hibrit" };
+
+    var selectedTechnologyIds = ViewBag.SelectedTechnologyIds ?? new List<int>();
+    var selectedSkillIds = ViewBag.SelectedSkillIds ?? new List<int>();
 }
 
 <link rel="stylesheet" href="~/css/Create-Update.css" asp-append-version="true" />
@@ -89,6 +92,42 @@
                 </div>
 
                 <div class="col-12">
+                    <label class="form-label"><i class="bi bi-code-slash me-1"></i> Kullanılan Yetenekler</label>
+                    <div class="tech-picker">
+                        @foreach (var skill in (List<Skill>)ViewBag.Skills)
+                        {
+                            <div class="tech-option">
+                                <input type="checkbox" name="skillIds" value="@skill.SkillId"
+                                       id="tech-skill-@skill.SkillId" 
+                                       checked="@(selectedSkillIds.Contains(skill.SkillId))" />
+                                <label for="tech-skill-@skill.SkillId">
+                                    <i class="bi bi-check2"></i> @skill.SkillName
+                                </label>
+                            </div>
+                        }
+                    </div>
+                    <small class="text-secondary">Deneyimde kullanılan yetenekleri seç.</small>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label"><i class="bi bi-code-slash me-1"></i> Kullanılan Teknolojiler</label>
+                    <div class="tech-picker">
+                        @foreach (var tech in (List<Technology>)ViewBag.Technologies)
+                        {
+                            <div class="tech-option">
+                                <input type="checkbox" name="technologyIds" value="@tech.TechnologyId"
+                                       id="tech-@tech.TechnologyId" 
+                                       checked="@(selectedTechnologyIds.Contains(tech.TechnologyId))" />
+                                <label for="tech-@tech.TechnologyId">
+                                    <i class="bi bi-check2"></i> @tech.TechnologyName
+                                </label>
+                            </div>
+                        }
+                    </div>
+                    <small class="text-secondary">Deneyimde kullanılan teknolojileri seç.</small>
+                </div>
+
+                <div class="col-12">
                     <label asp-for="Description" class="form-label">Açıklama <span class="req">*</span></label>
                     <textarea asp-for="Description" class="form-control" rows="5"
                               placeholder="Bu pozisyonda üstlendiğiniz görevleri ve sorumlulukları yazın..." required></textarea>
@@ -105,5 +144,6 @@
                 <i class="bi bi-check2-circle me-1"></i> Deneyimi Kaydet
             </button>
         </div>
+
     </form>
 </div>

@@ -1,0 +1,89 @@
+﻿@model Certificate
+
+@{
+    ViewData["Title"] = "Yeni Sertifika";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/Create-Update.css" asp-append-version="true" />
+
+<div class="form-card">
+    <form asp-area="Admin" asp-action="CreateCertificate" method="post">
+
+        <div class="form-card-header">
+            <div class="form-card-icon"><i class="bi bi-award"></i></div>
+            <div>
+                <h5 class="mb-0 fw-bold">Yeni Sertifika</h5>
+                <small class="text-secondary">Portfolyonda görünecek sertifika bilgilerini gir.</small>
+            </div>
+        </div>
+
+        <div class="form-card-body">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label asp-for="CertificateName" class="form-label">Sertifika Adı <span class="req">*</span></label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-text-left"></i>
+                        <input asp-for="CertificateName" class="form-control" placeholder="Örn: C#" required />
+                    </div>
+                    <span asp-validation-for="CertificateName"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Organization" class="form-label">Organizasyon</label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-text-left"></i>
+                        <input asp-for="Organization" class="form-control" placeholder="Örn: Microsoft" />
+                    </div>
+                    <span asp-validation-for="Organization"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="IssueYear" class="form-label">Sertifika Yılı</label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-calendar"></i>
+                        <select asp-for="IssueYear" class="form-select"
+                                asp-items="@(new SelectList(Enumerable.Range(1990, DateTime.Now.Year - 1990 + 1).Reverse()))">
+                            <option value="">Yıl seçiniz</option>
+                        </select>
+                    </div>
+                    <span asp-validation-for="IssueYear" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="CertificateUrl" class="form-label">Sertifika URL <span class="req">*</span></label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-image"></i>
+                        <input asp-for="CertificateUrl" class="form-control" placeholder="Örn: https://example.com/certificate" required />
+                    </div>
+                    <span asp-validation-for="CertificateUrl"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Durum</label>
+                    <div class="status-box">
+                        <div>
+                            <div class="fw-semibold" style="font-size: 0.86rem;">Sertifika aktif mi?</div>
+                            <small class="text-secondary">Aktif ise portfolyoda görünür.</small>
+                        </div>
+                        <div class="form-check form-switch m-0">
+                            <input asp-for="IsActive" class="form-check-input" type="checkbox" role="switch" />
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="form-card-footer">
+            <a asp-area="Admin" asp-action="Index" class="btn btn-soft">
+                <i class="bi bi-arrow-left me-1"></i> Vazgeç
+            </a>
+            <button type="submit" class="btn btn-accent">
+                <i class="bi bi-check2-circle me-1"></i> Sertifika Kaydet
+            </button>
+        </div>
+    </form>
+</div>

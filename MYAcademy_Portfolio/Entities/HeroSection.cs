@@ -2,7 +2,7 @@
 
 namespace MYAcademy_Portfolio.Entities;
 
-public class HeroSection
+public class HeroSection : BaseEntity
 {
     public int HeroSectionId { get; set; }
 

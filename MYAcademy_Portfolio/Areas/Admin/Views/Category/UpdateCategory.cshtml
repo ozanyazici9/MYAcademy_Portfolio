@@ -1,0 +1,64 @@
+﻿@model Category
+
+@{
+    ViewData["Title"] = "Kategori Güncelle";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+
+    var selectedIds = ViewBag.SelectedProjectIds ?? new List<int>();
+}
+
+<link rel="stylesheet" href="~/css/Create-Update.css" asp-append-version="true" />
+
+<div class="form-card">
+    <form asp-area="Admin" asp-action="UpdateCategory" method="post">
+        <input type="hidden" asp-for="CategoryId" />
+        <div class="form-card-header">
+            <div class="form-card-icon"><i class="bi bi-tags"></i></div>
+            <div>
+                <h5 class="mb-0 fw-bold">Kategori Güncelle</h5>
+                <small class="text-secondary">Portfolyonda görünecek kategori bilgilerini güncelle.</small>
+            </div>
+        </div>
+
+        <div class="form-card-body">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <label asp-for="CategoryName" class="form-label">Kategori Adı <span class="req">*</span></label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-text-left"></i>
+                        <input asp-for="CategoryName" class="form-control" placeholder="Örn: Web" required />
+                    </div>
+                    <span asp-validation-for="CategoryName"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label"><i class="bi bi-code-slash me-1"></i> Kategoriye ait projeler</label>
+                    <div class="tech-picker">
+                        @foreach (var prj in (List<Project>)ViewBag.Projects)
+                        {
+                            <div class="tech-option">
+                                <input type="checkbox" name="selectedIds" value="@prj.ProjectId"
+                                       id="prj-@prj.ProjectId" 
+                                       checked="@(selectedIds.Contains(prj.ProjectId))" />
+                                <label for="prj-@prj.ProjectId">
+                                    <i class="bi bi-check2"></i> @prj.ProjectName
+                                </label>
+                            </div>
+                        }
+                    </div>
+                    <small class="text-secondary">Seçili olanlar kategoriye ait olan projelerdir.</small>
+                </div>
+
+        <div class="form-card-footer">
+            <a asp-area="Admin" asp-action="Index" class="btn btn-soft">
+                <i class="bi bi-arrow-left me-1"></i> Vazgeç
+            </a>
+            <button type="submit" class="btn btn-accent">
+                <i class="bi bi-check2-circle me-1"></i> Kategori Kaydet
+            </button>
+        </div>
+    </form>
+</div>

@@ -2,20 +2,25 @@
 
 namespace MYAcademy_Portfolio.Entities;
 
-public class Technology
+public class Technology : BaseEntity
 {
     public int TechnologyId { get; set; }
 
     [Required(ErrorMessage = "Teknoloji adı boş bırakılamaz.")]
     [MaxLength(70, ErrorMessage = "Teknoloji adı en fazla 70 karakter olabilir.")]
-    [MinLength(3, ErrorMessage = "Teknoloji adı en az 3 karakter olmalı.")]
     public string TechnologyName { get; set; } = null!;
-    public bool IsActive { get; set; }
+
+    [Range(0, 100)]
+    public int Percentage { get; set; }
 
     // Skill ile bire çok ilişki (çok tarafı)
     public int SkillId { get; set; }
-    public Skill Skill { get; set; } = null!;
+
+    public Skill? Skill { get; set; }
 
     // Project ile çoka çok
     public ICollection<Project> Projects { get; set; } = new List<Project>();
+
+    // Experience ile çoka çok
+    public ICollection<Experience> Experiences { get; set; } = new List<Experience>();
 }

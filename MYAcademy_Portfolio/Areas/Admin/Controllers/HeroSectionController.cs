@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using MYAcademy_Portfolio.Context;
+using MYAcademy_Portfolio.Context.ContextExtensions;
 using MYAcademy_Portfolio.Entities;
 
 namespace MYAcademy_Portfolio.Areas.Admin.Controllers;
@@ -37,6 +38,8 @@ public class HeroSectionController : Controller
 
         _context.HeroSections.Add(heroSection);
         _context.SaveChanges();
+
+        _context.SetSingleActive(heroSection, a => a.HeroSectionId != heroSection.HeroSectionId);
         return RedirectToAction("HeroSectionList");
     }
 
@@ -50,6 +53,8 @@ public class HeroSectionController : Controller
 
         _context.HeroSections.Update(heroSection);
         _context.SaveChanges();
+
+        _context.SetSingleActive(heroSection, a => a.HeroSectionId != heroSection.HeroSectionId);
         return RedirectToAction("HeroSectionList");
     }
 

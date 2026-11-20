@@ -1,0 +1,119 @@
+﻿@model Technology
+
+@{
+    ViewData["Title"] = "Teknoloji Ekle";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+
+    
+}
+
+<link rel="stylesheet" href="~/css/Create-Update.css" asp-append-version="true" />
+
+<div class="form-card">
+    <form asp-area="Admin" asp-action="CreateTechnology" method="post">
+
+        <div class="form-card-header">
+            <div class="form-card-icon"><i class="bi bi-cpu"></i></div>
+            <div>
+                <h5 class="mb-0 fw-bold">Yeni Teknoloji</h5>
+                <small class="text-secondary">Portfolyonda görünecek teknoloji bilgilerini gir.</small>
+            </div>
+        </div>
+
+        <div class="form-card-body">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label asp-for="TechnologyName" class="form-label">Teknoloji Adı <span class="req">*</span></label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-laptop"></i>
+                        <input asp-for="TechnologyName" class="form-control" placeholder="Örn: C#" required />
+                    </div>
+                    <span asp-validation-for="TechnologyName"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Durum</label>
+                    <div class="status-box">
+                        <div>
+                            <div class="fw-semibold" style="font-size: 0.86rem;">Teknoloji sitede gösterilecek mi?</div>
+                            <small class="text-secondary">Aktif ise site üzerinde görünür.</small>
+                        </div>
+                        <div class="form-check form-switch m-0">
+                            <input asp-for="IsActive" class="form-check-input" type="checkbox" role="switch" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mt-3">
+                    <label asp-for="Percentage" class="form-label fw-semibold">
+                        Yetkinlik Seviyesi <span class="text-danger">*</span>
+                    </label>
+
+                    <div class="d-flex align-items-center gap-3 p-3 border rounded-3">
+                        <i class="bi bi-speedometer2 fs-5" id="percentageIcon"></i>
+
+                        <input asp-for="Percentage" type="range" min="0" max="100" step="5"
+                               class="form-range flex-grow-1" id="percentageRange" />
+
+                        <span id="percentageBadge" class="badge fs-6 px-3 py-2" style="min-width:70px;">
+                            0%
+                        </span>
+                    </div>
+
+                    <div class="form-text">Bu teknolojiyi ne kadar iyi bildiğini 0 ile 100 arasında seç.</div>
+                    <span asp-validation-for="Percentage" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="SkillId" class="form-label">Yetenek <span class="req">*</span></label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-tags"></i>
+                        <select asp-for="SkillId"
+                                asp-items="@(new SelectList(ViewBag.Skills, "SkillId", "SkillName"))"
+                                class="form-select" required>
+                            <option value="">Seçiniz...</option>
+                        </select>
+                    </div>
+                    <span asp-validation-for="SkillId"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-card-footer">
+            <a asp-area="Admin" asp-action="Index" class="btn btn-soft">
+                <i class="bi bi-arrow-left me-1"></i> Vazgeç
+            </a>
+            <button type="submit" class="btn btn-accent">
+                <i class="bi bi-check2-circle me-1"></i> Teknolojiyi Kaydet
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+    const range = document.getElementById('percentageRange');
+    const badge = document.getElementById('percentageBadge');
+    const icon  = document.getElementById('percentageIcon');
+
+    function getTheme(value) {
+        if (value >= 75) return { main: '#10b981', soft: '#e7f8f1' };
+        if (value >= 50) return { main: '#7c6ff0', soft: '#e8eafd' };
+        return { main: '#f59e0b', soft: '#fff4e0' };
+    }
+
+    function updatePercentage() {
+        const value = Number(range.value);
+        const theme = getTheme(value);
+
+        badge.textContent = '%' + value;
+        badge.style.color = theme.main;
+        badge.style.background = theme.soft;
+        icon.style.color = theme.main;
+        range.style.accentColor = theme.main;
+    }
+
+    range.addEventListener('input', updatePercentage);
+    updatePercentage(); // sayfa açılışında mevcut değere göre renklendir
+</script>

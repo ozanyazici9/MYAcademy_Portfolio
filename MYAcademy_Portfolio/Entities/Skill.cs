@@ -2,7 +2,7 @@
 
 namespace MYAcademy_Portfolio.Entities;
 
-public class Skill
+public class Skill : BaseEntity
 {
     public int SkillId { get; set; }
 
@@ -13,5 +13,8 @@ public class Skill
 
     [MaxLength(700, ErrorMessage = "Açıklama en fazla 700 karakter olabilir.")]
     public string Description { get; set; } = null!;
+
     public ICollection<Technology> Technologies { get; set; } = new List<Technology>();
+
+    public ICollection<Experience> Experiences { get; set; } = new List<Experience>();
 }

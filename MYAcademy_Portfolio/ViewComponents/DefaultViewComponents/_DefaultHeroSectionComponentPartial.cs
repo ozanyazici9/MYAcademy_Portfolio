@@ -14,12 +14,14 @@ namespace MYAcademy_Portfolio.ViewComponents.DefaultViewComponents
 
         public IViewComponentResult Invoke()
         {
-            var values = _context.HeroSections.FirstOrDefault();
+            var values = _context.HeroSections.Where(x => x.IsActive).FirstOrDefault();
             ViewBag.Title = values.Title;
             ViewBag.Subtitle = values.SubTitle;
             ViewBag.Description = values.Description;
             ViewBag.ImageUrl = values.ImageUrl;
-            return View();
+
+            var contact = _context.Contacts.FirstOrDefault();
+            return View(contact);
         }
     }
 

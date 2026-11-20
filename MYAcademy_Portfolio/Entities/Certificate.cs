@@ -2,7 +2,7 @@
 
 namespace MYAcademy_Portfolio.Entities;
 
-public class Certificate
+public class Certificate : BaseEntity
 {
     public int CertificateId { get; set; }
 
@@ -20,4 +20,5 @@ public class Certificate
     [Required(ErrorMessage = "Sertifika URL'si boş bırakılamaz.")]
     [MaxLength(200, ErrorMessage = "Sertifika URL'si en fazla 200 karakter olabilir.")]
     public string CertificateUrl { get; set; } = null!;
+
 }

@@ -1,0 +1,45 @@
+﻿@model List<Education>
+
+<section id="education" style="background-color: var(--bg-secondary);">
+	<div class="container">
+		<div class="text-center mb-5 reveal-on-scroll">
+			<span class="section-eyebrow">AKADEMİK YOLCULUĞUM</span>
+			<h2 class="section-title">Eğitim Hayatım</h2>
+			<p class="section-subtitle">Yazılım dünyasına uzanan yolculuğumun akademik temelleri.</p>
+		</div>
+
+		<div class="timeline-container">
+
+			@foreach (var item in Model)
+			{
+				var isEven = item.EducationId % 2 == 0;
+
+				<div class="timeline-item row align-items-center g-4 reveal-on-scroll">
+					<div class="col-lg-6 @(isEven ? "timeline-left order-2 order-lg-1" : "timeline-right order-lg-2")">
+						<div class="timeline-content-card">
+							<span class="badge-year @(isEven ? "bg-icon-purple" : "bg-icon-mint") mb-2">
+								<i class="bi bi-calendar3"></i> @item.Duration
+							</span>
+							<h4 class="fs-5 fw-bold mb-1">@item.Title</h4>
+							<div class="text-primary fw-semibold small mb-2">@item.SubTitle</div>
+							<p class="text-secondary small mb-3">
+								@item.Description
+							</p>
+							<div>
+								<span class="tech-tag">Yazılım Mühendisliği</span>
+								<span class="tech-tag">Veri Yapıları</span>
+								<span class="tech-tag">Algoritmalar</span>
+							</div>
+						</div>
+					</div>
+					<div class="timeline-marker">
+						<i class="bi @(isEven ? "bi-mortarboard" : "bi-book")"></i>
+					</div>
+					<div class="col-lg-6 d-none d-lg-block @(isEven ? "timeline-right order-1 order-lg-2" : "timeline-left order-lg-1")">
+						<div class="text-secondary fst-italic small">@item.Location</div>
+					</div>
+				</div>
+			}
+		</div>
+	</div>
+</section>

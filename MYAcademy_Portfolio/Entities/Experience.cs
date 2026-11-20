@@ -2,7 +2,7 @@
 
 namespace MYAcademy_Portfolio.Entities;
 
-public class Experience
+public class Experience : BaseEntity
 {
     public int ExperienceId { get; set; }
 
@@ -29,5 +29,9 @@ public class Experience
     [Required(ErrorMessage = "Çalışma türü boş bırakılamaz.")]
     [MaxLength(80, ErrorMessage = "Çalışma türü en fazla 80 karakter olabilir.")]
     public string WorkType { get; set; } = null!;
-    public bool IsActive { get; set; }
+
+    public ICollection<Technology> Technologies { get; set; } = new List<Technology>();
+
+    public ICollection<Skill> Skills { get; set; } = new List<Skill>();
+
 }

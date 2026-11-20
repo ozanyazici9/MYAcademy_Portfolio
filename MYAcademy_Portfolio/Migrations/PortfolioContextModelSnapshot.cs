@@ -22,6 +22,36 @@ namespace MYAcademy_Portfolio.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("ExperienceSkill", b =>
+                {
+                    b.Property<int>("ExperiencesExperienceId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SkillsSkillId")
+                        .HasColumnType("int");
+
+                    b.HasKey("ExperiencesExperienceId", "SkillsSkillId");
+
+                    b.HasIndex("SkillsSkillId");
+
+                    b.ToTable("ExperienceSkill");
+                });
+
+            modelBuilder.Entity("ExperienceTechnology", b =>
+                {
+                    b.Property<int>("ExperiencesExperienceId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TechnologiesTechnologyId")
+                        .HasColumnType("int");
+
+                    b.HasKey("ExperiencesExperienceId", "TechnologiesTechnologyId");
+
+                    b.HasIndex("TechnologiesTechnologyId");
+
+                    b.ToTable("ExperienceTechnology");
+                });
+
             modelBuilder.Entity("MYAcademy_Portfolio.Entities.About", b =>
                 {
                     b.Property<int>("AboutId")
@@ -43,6 +73,9 @@ namespace MYAcademy_Portfolio.Migrations
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
 
                     b.Property<string>("JobTitle")
                         .IsRequired()
@@ -104,6 +137,9 @@ namespace MYAcademy_Portfolio.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
                     b.Property<int>("IssueYear")
                         .HasColumnType("int");
 
@@ -138,6 +174,9 @@ namespace MYAcademy_Portfolio.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
                     b.Property<string>("LinkedinUrl")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -170,6 +209,14 @@ namespace MYAcademy_Portfolio.Migrations
                         .HasColumnType("nvarchar(700)");
 
                     b.Property<string>("Duration")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Location")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
@@ -251,6 +298,9 @@ namespace MYAcademy_Portfolio.Migrations
                     b.Property<string>("ImageUrl")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
 
                     b.Property<string>("SubTitle")
                         .IsRequired()
@@ -361,6 +411,9 @@ namespace MYAcademy_Portfolio.Migrations
                         .HasMaxLength(700)
                         .HasColumnType("nvarchar(700)");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
                     b.Property<string>("SkillName")
                         .IsRequired()
                         .HasMaxLength(90)
@@ -381,6 +434,9 @@ namespace MYAcademy_Portfolio.Migrations
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
+
+                    b.Property<int>("Percentage")
+                        .HasColumnType("int");
 
                     b.Property<int>("SkillId")
                         .HasColumnType("int");
@@ -410,6 +466,36 @@ namespace MYAcademy_Portfolio.Migrations
                     b.HasIndex("TechnologiesTechnologyId");
 
                     b.ToTable("ProjectTechnology");
+                });
+
+            modelBuilder.Entity("ExperienceSkill", b =>
+                {
+                    b.HasOne("MYAcademy_Portfolio.Entities.Experience", null)
+                        .WithMany()
+                        .HasForeignKey("ExperiencesExperienceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MYAcademy_Portfolio.Entities.Skill", null)
+                        .WithMany()
+                        .HasForeignKey("SkillsSkillId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ExperienceTechnology", b =>
+                {
+                    b.HasOne("MYAcademy_Portfolio.Entities.Experience", null)
+                        .WithMany()
+                        .HasForeignKey("ExperiencesExperienceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MYAcademy_Portfolio.Entities.Technology", null)
+                        .WithMany()
+                        .HasForeignKey("TechnologiesTechnologyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("MYAcademy_Portfolio.Entities.Project", b =>

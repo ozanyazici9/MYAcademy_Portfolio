@@ -1,7 +1,7 @@
 ﻿@model About
 
 @{
-    ViewData["Title"] = "Update About";
+    ViewData["Title"] = "About Güncelle";
     Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 }
 
@@ -57,6 +57,7 @@
                     </div>
                     <span asp-validation-for="Location"></span>
                 </div>
+
                 <div class="col-lg-4 col-md-6">
                     <label asp-for="Email" class="form-label">Email <span class="req">*</span></label>
                     <div class="input-icon-wrap">
@@ -65,6 +66,7 @@
                     </div>
                     <span asp-validation-for="Email"></span>
                 </div>
+
                 <div class="col-lg-4 col-md-6">
                     <label asp-for="OpenToWork" class="form-label">Çalışmaya Açıklık <span class="req">*</span></label>
                     <div class="input-icon-wrap">
@@ -73,6 +75,19 @@
                     </div>
                     <span asp-validation-for="OpenToWork"></span>
                 </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <label class="form-label">Durum</label>
+                    <div class="status-box">
+                        <div>
+                            <div class="fw-semibold" style="font-size: 0.86rem;">Hakkımda aktif mi?</div>
+                            <small class="text-secondary">Aktif ise portfolyoda görünür.</small>
+                        </div>
+                        <div class="form-check form-switch m-0">
+                            <input asp-for="IsActive" class="form-check-input" type="checkbox" role="switch" />
+                        </div>
+                    </div>
+                </div>
                 
                 <div class="col-12">
                     <label asp-for="Description" class="form-label">Açıklama <span class="req">*</span></label>
@@ -80,7 +95,7 @@
                               placeholder="About bölümünde gösterilecek açıklama..." required></textarea>
                     <span asp-validation-for="Description"></span>
                 </div>
-            </div   
+            </div>
         </div>
 
         <div class="form-card-footer">

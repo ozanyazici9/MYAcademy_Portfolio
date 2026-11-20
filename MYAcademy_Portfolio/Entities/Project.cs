@@ -2,7 +2,7 @@
 
 namespace MYAcademy_Portfolio.Entities;
 
-public class Project
+public class Project : BaseEntity
 {
     public int ProjectId { get; set; }
 
@@ -24,8 +24,10 @@ public class Project
 
     [Required(ErrorMessage = "Proje canlı demo URL'si boş bırakılamaz.")]
     public string LiveDemoUrl { get; set; } = null!;
-    public bool IsActive { get; set; }
+
     public int CategoryId { get; set; }
+
     public Category? Category { get; set; }
+
     public ICollection<Technology> Technologies { get; set; } = new List<Technology>();
 }

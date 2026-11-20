@@ -223,4 +223,8 @@
             padding-right: 18px;
         }
     }
+
+    .input-icon-wrap .form-select {
+        padding-left: 2.5rem; /* ikonun genişliğine göre ayarla */
+    }
 }

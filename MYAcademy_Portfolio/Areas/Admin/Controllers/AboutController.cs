@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using MYAcademy_Portfolio.Context;
+using MYAcademy_Portfolio.Context.ContextExtensions;
 using MYAcademy_Portfolio.Entities;
 
 namespace MYAcademy_Portfolio.Areas.Admin.Controllers;
@@ -31,12 +32,12 @@ public class AboutController : Controller
     public IActionResult CreateAbout(About about)
     {
         if (!ModelState.IsValid)
-        {
             return View(about);
-        }
 
         _context.Abouts.Add(about);
         _context.SaveChanges();
+
+        _context.SetSingleActive(about, a => a.AboutId != about.AboutId);
         return RedirectToAction("AboutList");
     }
 
@@ -55,11 +56,12 @@ public class AboutController : Controller
     public IActionResult UpdateAbout(About about)
     {
         if (!ModelState.IsValid)
-        {
             return View(about);
-        }
+
         _context.Abouts.Update(about);
         _context.SaveChanges();
+
+        _context.SetSingleActive(about, a => a.AboutId != about.AboutId);
         return RedirectToAction("AboutList");
     }
 

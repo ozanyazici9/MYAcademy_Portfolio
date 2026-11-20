@@ -1,0 +1,78 @@
+﻿@model List<Technology>
+
+@{
+    ViewData["Title"] = "Teknoloji Listesi";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card border-0">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="card-sub">
+                                Teknolojiler ile ilgili işlemleri aşağıdaki panelden yapabilirsiniz.
+                            </div>
+                            <a asp-area="Admin" asp-controller="Technology" asp-action="CreateTechnology"
+                               class="btn btn-accent d-inline-flex align-items-center gap-2">
+                                <i class="bi bi-plus-lg"></i>
+                                Yeni Teknoloji Girişi
+                            </a>
+                        </div>
+                        <table class="table table mt-3">
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Teknoloji Adı</th>
+                                    <th scope="col" style="width:200px;">Seviye</th>
+                                    <th scope="col">Yetenek</th>
+                                    <th scope="col">Aktif mi?</th>
+                                    <th scope="col">Güncelle</th>
+                                    <th scope="col">Sil</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    var barColor = item.Percentage >= 75 ? "#10b981" : item.Percentage >= 50 ? "#7c6ff0" : "#f59e0b";
+
+                                    <tr>
+                                        <td>@item.TechnologyId</td>
+                                        <td>@item.TechnologyName</td>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-2 mt-2">
+                                                <div class="progress flex-grow-1" style="height:8px;"
+                                                     role="progressbar" aria-valuenow="@item.Percentage" aria-valuemin="0" aria-valuemax="100">
+                                                    <div class="progress-bar" style="width:@(item.Percentage)%; background:@barColor;"></div>
+                                                </div>
+                                                <span class="small text-muted" style="width:40px;">%@item.Percentage</span>
+                                            </div>
+                                        </td>
+                                        <td>@item.Skill.SkillName</td>
+                                        <td>
+                                            <a asp-action="@(item.IsActive ? "ChangeIsActiveToFalse" : "ChangeIsActiveToTrue")"
+                                               asp-route-id="@item.TechnologyId"
+                                               class="badge mt-2 text-decoration-none @(item.IsActive ? "badge-read" : "badge-unread")"
+                                               style="width:120px;"
+                                               title="@(item.IsActive ? "Pasif yap" : "Aktif yap")">
+                                                @(item.IsActive ? "Aktif" : "Pasif")
+                                            </a>
+                                        </td>
+                                        <td><a asp-area="Admin" asp-controller="Technology" asp-action="UpdateTechnology"
+                                            asp-route-id="@item.TechnologyId" class="btn btn-outline-warning">Güncelle</a>
+                                        </td>
+                                        <td><a asp-area="Admin" asp-controller="Technology" asp-action="DeleteTechnology"
+                                            asp-route-id="@item.TechnologyId" class="btn btn-delete btn-outline-danger">Sil</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

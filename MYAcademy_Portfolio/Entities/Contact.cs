@@ -2,7 +2,7 @@
 
 namespace MYAcademy_Portfolio.Entities;
 
-public class Contact
+public class Contact : BaseEntity
 {
     public int ContactId { get; set; }
 
@@ -16,7 +16,10 @@ public class Contact
 
     [EmailAddress(ErrorMessage = "Geçerli bir email adresi giriniz.")]
     public string Email { get; set; } = null!;
+
     public string Location { get; set; } = null!;
+
     public string LinkedinUrl { get; set; } = null!;
+
     public string GithubUrl { get; set; } = null!;
 }

@@ -2,7 +2,7 @@
 
 namespace MYAcademy_Portfolio.Entities;
 
-public class Education
+public class Education : BaseEntity
 {
     public int EducationId { get; set; }
 
@@ -21,4 +21,8 @@ public class Education
     [Required(ErrorMessage = "Süre boş bırakılamaz.")]
     [MaxLength(50, ErrorMessage = "Süre en fazla 50 karakter olabilir.")]
     public string Duration { get; set; } = null!;
+
+    [Required(ErrorMessage = "Konum boş bırakılamaz.")]
+    [MaxLength(50, ErrorMessage = "Süre en fazla 50 karakter olabilir.")]
+    public string Location { get; set; }
 }

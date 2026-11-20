@@ -1,0 +1,71 @@
+﻿@model List<Contact>
+
+@{
+    ViewData["Title"] = "İletişim Listesi";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card border-0">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="card-sub">
+                                İletişim ile ilgili işlemleri aşağıdaki panelden yapabilirsiniz.
+                            </div>
+                            <a asp-area="Admin" asp-controller="Contact" asp-action="CreateContact"
+                               class="btn btn-accent d-inline-flex align-items-center gap-2">
+                                <i class="bi bi-plus-lg"></i>
+                                Yeni İletişim Girişi
+                            </a>
+                        </div>
+                        <table class="table table mt-3">
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Email</th>
+                                    <th scope="col">Github Url</th>
+                                    <th scope="col">LinkedinUrl</th>                                  
+                                    <th scope="col">Location</th>                                  
+                                    <th scope="col">Açıklama</th>                                  
+                                    <th scope="col">Alt Açıklama</th>                               
+                                    <th scope="col">Durum</th>                               
+                                    <th scope="col">Güncelle</th>
+                                    <th scope="col">Sil</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@item.ContactId</td>
+                                        <td>@item.Email</td>
+                                        <td>@item.GithubUrl</td>
+                                        <td>@item.LinkedinUrl</td>
+                                        <td>@item.Location</td>
+                                        <td>@item.Description</td>
+                                        <td>@item.SubDescription</td>
+                                        <td>
+                                            <span class="badge mt-2
+                                                rounded-pill @(item.IsActive ? "badge-read" : "badge-unread")" style="width:120px;">
+                                                @(item.IsActive ? "Aktif" : "Pasif")
+                                            </span>
+                                        </td>
+                                        <td><a asp-area="Admin" asp-controller="Contact" asp-action="UpdateContact"
+                                            asp-route-id="@item.ContactId" class="btn btn-outline-warning">Güncelle</a>
+                                        </td>
+                                        <td><a asp-area="Admin" asp-controller="Contact" asp-action="DeleteContact"
+                                            asp-route-id="@item.ContactId" class="btn btn-delete btn-outline-danger">Sil</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

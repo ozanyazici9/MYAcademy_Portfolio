@@ -1,0 +1,92 @@
+﻿@model Education
+
+@{
+    ViewData["Title"] = "Eğitim Oluştur";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/Create-Update.css" asp-append-version="true" />
+
+<div class="form-card">
+    <form asp-area="Admin" asp-action="CreateEducation" method="post">
+
+        <div class="form-card-header">
+            <div class="form-card-icon"><i class="bi bi-mortarboard"></i></div>
+            <div>
+                <h5 class="mb-0 fw-bold">Yeni Eğitim</h5>
+                <small class="text-secondary">Portfolyonda görünecek eğitim bilgilerini gir.</small>
+            </div>
+        </div>
+
+        <div class="form-card-body">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <label asp-for="Title" class="form-label">Başlık <span class="req">*</span></label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-text-left"></i>
+                        <input asp-for="Title" class="form-control" placeholder="Örn: İskenderun Teknik Üniversitesi" required />
+                    </div>
+                    <span asp-validation-for="Title"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="SubTitle" class="form-label">Alt Başlık</label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-text-left"></i>
+                        <input asp-for="SubTitle" class="form-control" placeholder="Örn: Bilgisayar Mühendisliği-Lisans" />
+                    </div>
+                    <span asp-validation-for="SubTitle"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="Duration" class="form-label">Zaman Dilimi <span class="req">*</span></label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-clock"></i>
+                        <input asp-for="Duration" class="form-control" placeholder="Örn: 2019-2023" required />
+                    </div>
+                    <span asp-validation-for="Duration"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="Location" class="form-label">Konum <span class="req">*</span></label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-clock"></i>
+                        <input asp-for="Location" class="form-control" placeholder="Örn: Hatay/İskenderun" required />
+                    </div>
+                    <span asp-validation-for="Location"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Durum</label>
+                    <div class="status-box">
+                        <div>
+                            <div class="fw-semibold" style="font-size: 0.86rem;">Eğitim aktif mi?</div>
+                            <small class="text-secondary">Aktif ise portfolyoda görünür.</small>
+                        </div>
+                        <div class="form-check form-switch m-0">
+                            <input asp-for="IsActive" class="form-check-input" type="checkbox" role="switch" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Description" class="form-label">Açıklama <span class="req">*</span></label>
+                    <textarea asp-for="Description" class="form-control" rows="5"
+                              placeholder="Eğitim bölümünde gösterilecek açıklama..." required></textarea>
+                    <span asp-validation-for="Description"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-card-footer">
+            <a asp-area="Admin" asp-action="Index" class="btn btn-soft">
+                <i class="bi bi-arrow-left me-1"></i> Vazgeç
+            </a>
+            <button type="submit" class="btn btn-accent">
+                <i class="bi bi-check2-circle me-1"></i> Eğitimi Kaydet
+            </button>
+        </div>
+    </form>
+</div>
