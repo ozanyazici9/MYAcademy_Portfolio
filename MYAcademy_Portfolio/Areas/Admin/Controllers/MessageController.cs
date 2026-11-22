@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using MYAcademy_Portfolio.Areas.Admin.Models;
 using MYAcademy_Portfolio.Context;
-using MYAcademy_Portfolio.Entities;
 
 namespace MYAcademy_Portfolio.Areas.Admin.Controllers;
 
@@ -15,59 +15,30 @@ public class MessageController : Controller
     }
 
     [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-    public IActionResult MessageList()
+    public IActionResult MessageList(string? search, string sortOrder = "date_desc")
     {
-        var values = _context.Messages.ToList();
-        return View(values);
-    }
+        var query = _context.Messages.AsQueryable();
 
-    [HttpGet]
-    public IActionResult CreateMessage()
-    {
-        return View();
-    }
-
-    [HttpPost]
-    public IActionResult CreateMessage(Message message)
-    {
-        if (!ModelState.IsValid)
+        if (!string.IsNullOrWhiteSpace(search))
         {
-            return View(message);
+            search = search.Trim();
+            query = query.Where(m => m.NameSurname.Contains(search) || m.Subject.Contains(search));
         }
 
-        message.SendDate = DateTime.Now;
-        message.IsRead = false;
-        _context.Messages.Add(message);
-        _context.SaveChanges();
-        return RedirectToAction("MessageList");
-    }
+        query = sortOrder == "date_asc"
+            ? query.OrderBy(m => m.SendDate)
+            : query.OrderByDescending(m => m.SendDate);
 
-    public IActionResult DeleteMessage(int id)
-    {
-        var value = _context.Messages.Find(id);
-        _context.Messages.Remove(value);
-        _context.SaveChanges();
-        return RedirectToAction("MessageList");
-    }
-
-    [HttpGet]
-    public IActionResult UpdateMessage(int id)
-    {
-        var value = _context.Messages.Find(id);
-        return View(value);
-    }
-
-    [HttpPost]
-    public IActionResult UpdateMessage(Message message)
-    {
-        if (!ModelState.IsValid)
+        var vm = new MessageListViewModel
         {
-            return View(message);
-        }
+            Messages = query.ToList(),
+            Search = search,
+            SortOrder = sortOrder,
+            UnreadCount = _context.Messages.Count(m => !m.IsRead), // filtreden bağımsız toplam
+            TotalCount = _context.Messages.Count()
+        };
 
-        _context.Messages.Update(message);
-        _context.SaveChanges();
-        return RedirectToAction("MessageList");
+        return View(vm);
     }
 
     [HttpGet]

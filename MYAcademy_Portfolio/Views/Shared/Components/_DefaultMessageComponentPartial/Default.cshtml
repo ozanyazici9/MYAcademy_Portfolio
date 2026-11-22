@@ -1,0 +1,53 @@
+﻿@model Message
+
+<div class="col-lg-7 reveal-on-scroll">
+    <div class="contact-form-card">
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success border-0 rounded-3 small py-2 px-3 mb-4">
+                <i class="bi bi-check-circle-fill me-2"></i> @TempData["Success"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger small py-2 px-3 mb-4">@TempData["Error"]</div>
+        }
+
+        <form id="contactForm"  asp-controller="Message" asp-action="SendMessage" method="post">
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="NameSurname" class="form-label">Adınız Soyadınız *</label>
+                    <input type="text" class="form-control" asp-for="NameSurname" placeholder="Örn: Ayşe Yılmaz">
+                    <span asp-validation-for="NameSurname" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Email" class="form-label">E-posta Adresiniz *</label>
+                    <input asp-for="Email" class="form-control" placeholder="Örn: ayse@example.com" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Subject" class="form-label">Konu *</label>
+                    <input asp-for="Subject" class="form-control" placeholder="Örn: Proje İş Birliği veya Danışmanlık" />
+                    <span asp-validation-for="Subject" class="text-danger"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="MessageDetail" class="form-label">Mesajınız *</label>
+                    <textarea asp-for="MessageDetail" class="form-control" rows="5" placeholder="Projeniz veya paylaşmak istedikleriniz hakkında detay verebilirsiniz..."></textarea>
+                    <span asp-validation-for="MessageDetail" class="text-danger"></span>
+                </div>
+
+                <div class="col-12 mt-4">
+                    <button type="submit" class="btn-custom-primary w-100 justify-content-center py-3">
+                        <i class="bi bi-send-fill"></i> Mesaj Gönder
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

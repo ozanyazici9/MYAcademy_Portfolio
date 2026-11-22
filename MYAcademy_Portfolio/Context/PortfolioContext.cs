@@ -21,4 +21,6 @@ public class PortfolioContext : DbContext
     public DbSet<Technology> Technologies { get; set; }
     public DbSet<HeroSection> HeroSections { get; set; }
     public DbSet<Category> Categories { get; set; }
+    public DbSet<Resume> Resumes { get; set; }
+
 }

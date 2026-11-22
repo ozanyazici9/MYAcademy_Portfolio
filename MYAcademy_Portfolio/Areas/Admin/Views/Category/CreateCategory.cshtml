@@ -13,7 +13,7 @@
     <form asp-area="Admin" asp-action="CreateCategory" method="post">
 
         <div class="form-card-header">
-            <div class="form-card-icon"><i class="bi bi-tags></div>
+            <div class="form-card-icon"><i class="bi bi-tags"></i></div>
             <div>
                 <h5 class="mb-0 fw-bold">Yeni Kategori</h5>
                 <small class="text-secondary">Portfolyonda görünecek kategori bilgilerini gir.</small>
@@ -35,13 +35,13 @@
                 </div>
 
                 <div class="col-md-6">
-                    <label class="form-label"><i class="bi bi-code-slash me-1"></i> Kategoriye ait projeler</label>
+                    <label class="form-label"><i class="bi bi-grid me-1"></i> Kategoriye ait projeler</label>
                     <div class="tech-picker">
                         @foreach (var prj in (List<Project>)ViewBag.Projects)
                         {
                             <div class="tech-option">
                                 <input type="checkbox" name="selectedIds" value="@prj.ProjectId"
-                                       id="prj-@prj.ProjectId" 
+                                       id="prj-@prj.ProjectId"
                                        checked="@(selectedIds.Contains(prj.ProjectId))" />
                                 <label for="prj-@prj.ProjectId">
                                     <i class="bi bi-check2"></i> @prj.ProjectName
@@ -52,13 +52,15 @@
                     <small class="text-secondary">Kategoriye ait projeleri seçin.</small>
                 </div>
 
-        <div class="form-card-footer">
-            <a asp-area="Admin" asp-action="Index" class="btn btn-soft">
-                <i class="bi bi-arrow-left me-1"></i> Vazgeç
-            </a>
-            <button type="submit" class="btn btn-accent">
-                <i class="bi bi-check2-circle me-1"></i> Kategori Kaydet
-            </button>
+                <div class="form-card-footer">
+                    <a asp-area="Admin" asp-action="Index" class="btn btn-soft">
+                        <i class="bi bi-arrow-left me-1"></i> Vazgeç
+                    </a>
+                    <button type="submit" class="btn btn-accent">
+                        <i class="bi bi-check2-circle me-1"></i> Kategori Kaydet
+                    </button>
+                </div>
+            </div>
         </div>
     </form>
 </div>

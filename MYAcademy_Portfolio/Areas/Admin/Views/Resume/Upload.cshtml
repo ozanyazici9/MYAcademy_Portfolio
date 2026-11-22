@@ -1,0 +1,91 @@
+﻿@model ResumeUploadViewModel
+
+@{
+    ViewData["Title"] = "Özgeçmiş Yükle";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/Create-Update.css" asp-append-version="true" />
+
+<div class="form-card">
+    <form asp-area="Admin" asp-controller="Resume" asp-action="Upload" method="post" enctype="multipart/form-data">
+
+        <div class="form-card-header">
+            <div class="form-card-icon"><i class="bi bi-file-earmark-person"></i></div>
+            <div>
+                <h5 class="mb-0 fw-bold">Yeni Özgeçmiş</h5>
+                <small class="text-secondary">Sitede indirilebilecek CV dosyasını yükle (sadece PDF, en fazla 5 MB).</small>
+            </div>
+        </div>
+
+        <div class="form-card-body">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label asp-for="File" class="form-label">Özgeçmiş Dosyası (PDF) <span class="req">*</span></label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-file-earmark-pdf"></i>
+                        <input asp-for="File" type="file" accept="application/pdf,.pdf"
+                               class="form-control" id="resumeFile" required />
+                    </div>
+                    <div class="form-text" id="fileInfo">Henüz dosya seçilmedi.</div>
+                    <span asp-validation-for="File" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Durum</label>
+                    <div class="status-box">
+                        <div>
+                            <div class="fw-semibold" style="font-size: 0.86rem;">Bu Özgeçmiş sitede indirilsin mi?</div>
+                            <small class="text-secondary">Aktif yaparsan mevcut aktif Özgeçmiş pasife çekilir.</small>
+                        </div>
+                        <div class="form-check form-switch m-0">
+                            <input asp-for="MakeActive" class="form-check-input" type="checkbox" role="switch" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-card-footer">
+            <a asp-area="Admin" asp-controller="Resume" asp-action="ResumeList" class="btn btn-soft">
+                <i class="bi bi-arrow-left me-1"></i> Vazgeç
+            </a>
+            <button type="submit" class="btn btn-accent">
+                <i class="bi bi-check2-circle me-1"></i> Özgeçmiş' i Kaydet
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+    const fileInput = document.getElementById('resumeFile');
+    const fileInfo  = document.getElementById('fileInfo');
+    const maxSize   = 5 * 1024 * 1024;
+
+    fileInput.addEventListener('change', function () {
+        const file = this.files[0];
+        if (!file) {
+            fileInfo.textContent = 'Henüz dosya seçilmedi.';
+            fileInfo.className = 'form-text';
+            return;
+        }
+
+        const isPdf = file.name.toLowerCase().endsWith('.pdf');
+        const sizeMb = (file.size / 1024 / 1024).toFixed(2);
+
+        if (!isPdf) {
+            fileInfo.textContent = 'Sadece PDF dosyası seçebilirsiniz.';
+            fileInfo.className = 'form-text text-danger';
+            this.value = '';
+        } else if (file.size > maxSize) {
+            fileInfo.textContent = 'Dosya 5 MB sınırını aşıyor (' + sizeMb + ' MB).';
+            fileInfo.className = 'form-text text-danger';
+            this.value = '';
+        } else {
+            fileInfo.textContent = file.name + ' (' + sizeMb + ' MB)';
+            fileInfo.className = 'form-text text-success';
+        }
+    });
+</script>

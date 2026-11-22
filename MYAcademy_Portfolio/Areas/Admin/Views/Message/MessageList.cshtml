@@ -1,80 +1,107 @@
-﻿@model List<Message>
+﻿@model MessageListViewModel
 
 @{
-    ViewData["Title"] = "Mesaj Listesi";
-    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+	ViewData["Title"] = "Mesaj Listesi";
+	Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 }
 
 <link rel="stylesheet" href="~/css/AdminDashboard.css">
+<link rel="stylesheet" href="~/css/AdminMessageList.css">
 
 <div class="content">
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="card border-0">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div class="card-sub">
-                                Mesajlar ile ilgili işlemleri aşağıdaki panelden yapabilirsiniz.
-                            </div>
-                            <a asp-area="Admin" asp-controller="Message" asp-action="CreateMessage"
-                               class="btn btn-accent d-inline-flex align-items-center gap-2">
-                                <i class="bi bi-plus-lg"></i>
-                                Yeni Mesaj Girişi
-                            </a>
-                        </div>
-                        <table class="table table mt-3">
-                            <thead>
-                                <tr>
-                                    <th scope="col">#</th>
-                                    <th scope="col">Tarih</th>
-                                    <th scope="col">Ad Soyad</th>
-                                    <th scope="col">Email</th>
-                                    <th scope="col">Konu</th>
-                                    <th scope="col">Okunma Durumu | Değiştir</th>
-                                    <th scope="col">Oku</th>
-                                    <th scope="col">Güncelle</th>
-                                    <th scope="col">Sil</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (var item in Model)
-                                {
-                                    <tr>
-                                        <td>@item.MessageId</td>
-                                        <td>@item.SendDate</td>
-                                        <td>@item.NameSurname</td>
-                                        <td>@item.Email</td>
-                                        <td>@item.Subject</td>
-                                        <td>
-                                            <a asp-action="@(item.IsRead ? "ChangeIsReadToFalse" : "ChangeIsReadToTrue")"
-                                               asp-route-id="@item.MessageId"
-                                               class="badge mt-2 text-decoration-none @(item.IsRead ? "badge-read" : "badge-unread")"
-                                               style="width:120px;"
-                                               title="@(item.IsRead ? "Okunmadı yap" : "Okundu yap")">
-                                                @(item.IsRead ? "Okundu" : "Okunmadı")
-                                            </a>
-                                        </td>
-                                        <td><a asp-area="Admin" asp-controller="Message" asp-action="MessageDetail"
-                                             asp-route-id="@item.MessageId" class="btn btn-read btn-outline-info">Oku</a>
-                                        </td>
-                                        <td><a asp-area="Admin" asp-controller="Message" asp-action="UpdateMessage"
-                                             asp-route-id="@item.MessageId" class="btn btn-outline-warning">Güncelle</a>
-                                        </td>
-                                        <td><a asp-area="Admin" asp-controller="Message" asp-action="DeleteMessage"
-                                             asp-route-id="@item.MessageId" class="btn btn-delete btn-outline-danger">Sil</a>
-                                        </td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+	<div class="container-fluid">
+		<div class="row">
+			<div class="col-md-12">
+				<div class="card border-0">
+					<div class="card-body">
+						<div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+							<div class="d-flex align-items-center gap-3">
+								<div class="card-sub">
+									Mesajlar ile ilgili işlemleri aşağıdaki panelden yapabilirsiniz.
+								</div>
+								<span class="msg-stat">
+									<i class="bi bi-envelope-exclamation"></i>
+									Okunmamış: <strong>@Model.UnreadCount</strong>
+									<span class="msg-stat-total">/ @Model.TotalCount</span>
+								</span>
+							</div>
+
+							<form method="get" asp-area="Admin" asp-controller="Message" asp-action="MessageList" class="msg-search">
+								<input type="hidden" name="sortOrder" value="@Model.SortOrder" />
+								<i class="bi bi-search"></i>
+								<input type="text" name="search" value="@Model.Search" placeholder="Gönderen veya konu ara..." />
+								<button type="submit">Ara</button>
+								@if (!string.IsNullOrWhiteSpace(Model.Search))
+								{
+									<a asp-area="Admin" asp-controller="Message" asp-action="MessageList"
+										asp-route-sortOrder="@Model.SortOrder" class="msg-search-clear" title="Temizle">
+										<i class="bi bi-x-lg"></i>
+									</a>
+								}
+							</form>
+						</div>
+						<table class="table table mt-3">
+							<thead>
+								<tr>
+									<th scope="col">#</th>
+									<th scope="col">
+										<a asp-area="Admin" asp-controller="Message" asp-action="MessageList"
+											asp-route-search="@Model.Search"
+											asp-route-sortOrder="@(Model.SortOrder == "date_desc" ? "date_asc" : "date_desc")"
+											class="sort-link">
+											Tarih
+											<i class="bi @(Model.SortOrder == "date_desc" ? "bi-sort-down" : "bi-sort-up")"></i>
+										</a>
+									</th>
+									<th scope="col">Ad Soyad</th>
+									<th scope="col">Email</th>
+									<th scope="col">Konu</th>
+									<th scope="col">Okunma Durumu | Değiştir</th>
+									<th scope="col">Oku</th>
+									<th scope="col">Sil</th>
+								</tr>
+							</thead>
+							<tbody>
+								@if (!Model.Messages.Any())
+								{
+									<tr>
+										<td colspan="8" class="text-center text-muted py-4">Mesaj bulunamadı.</td>
+									</tr>
+								}
+								@foreach (var item in Model.Messages)
+								{
+									<tr>
+										<td>@item.MessageId</td>
+										<td>@item.SendDate.ToString("dd.MM.yyyy HH:mm")</td>
+										<td>@item.NameSurname</td>
+										<td>@item.Email</td>
+										<td>@item.Subject</td>
+										<td>
+											<a asp-action="@(item.IsRead ? "ChangeIsReadToFalse" : "ChangeIsReadToTrue")"
+												asp-route-id="@item.MessageId"
+												class="badge mt-2 text-decoration-none @(item.IsRead ? "badge-read" : "badge-unread")"
+												style="width:120px;"
+												title="@(item.IsRead ? "Okunmadı yap" : "Okundu yap")">
+												@(item.IsRead ? "Okundu" : "Okunmadı")
+											</a>
+										</td>
+										<td><a asp-area="Admin" asp-controller="Message" asp-action="MessageDetail"
+											asp-route-id="@item.MessageId" class="btn btn-read btn-outline-info">Oku</a>
+										</td>
+										<td><a asp-area="Admin" asp-controller="Message" asp-action="DeleteMessage"
+											asp-route-id="@item.MessageId" class="btn btn-delete btn-outline-danger">Sil</a>
+										</td>
+									</tr>
+								}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
 </div>
 
 @section Scripts {
-  <script src="~/js/message-read.js"></script>
+	<script src="~/js/message-read.js"></script>
 }

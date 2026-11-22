@@ -12,16 +12,17 @@
 		<!-- Category Filter Buttons -->
 		<div class="d-flex justify-content-center flex-wrap gap-2 mb-5 reveal-on-scroll" id="projectFilterGroup">
 			<button class="filter-btn active" data-filter="all">Tümü</button>
-			<button class="filter-btn" data-filter="web-app">Web Uygulamaları</button>
-			<button class="filter-btn" data-filter="dashboard">Dashboard</button>
-			<button class="filter-btn" data-filter="api-projects">API Projeleri</button>
+			@foreach(var category in ViewBag.Categories)
+			{
+				<button class="filter-btn" data-filter="@category">@category</button>
+			}
 		</div>
 
 		<!-- Project Cards Grid -->
 		<div class="row g-4" id="projectGrid">
 			@foreach (var item in Model)
 			{
-				<div class="col-lg-4 col-md-6 project-item" data-category="web-app">
+				<div class="col-lg-4 col-md-6 project-item" data-category="@item.Category.CategoryName">
 					<div class="project-card reveal-on-scroll">
 
 						<!-- Project Image -->
@@ -46,30 +47,35 @@
 
 							<!-- Technologies -->
 							<div class="mb-3">
-								<span class="tech-tag">ASP.NET Core</span>
-								<span class="tech-tag">EF Core</span>
-								<span class="tech-tag">SQL Server</span>
-								<span class="tech-tag">Bootstrap</span>
+								@foreach(var tech in item.Technologies)
+								{
+									<span class="tech-tag">tech.TechnologyName</span>
+								}
 							</div>
 
 							<!-- Project Links -->
 							<div class="project-footer">
-								<a href="@item.GithubUrl"
-									target="_blank"
-									rel="noopener noreferrer"
-									class="project-link-btn">
-									<i class="bi bi-github"></i> GitHub
-								</a>
-
-								<a href="@item.LiveDemoUrl"
-									target="_blank"
-									rel="noopener noreferrer"
-									class="project-link-btn text-primary">
-									<i class="bi bi-box-arrow-up-right"></i> Canlı Demo
-								</a>
+								@if(@item.GithubUrl == null)
+								{
+									<a href="@item.GithubUrl"
+									   target="_blank"
+									   rel="noopener noreferrer"
+									   class="project-link-btn">
+										<i class="bi bi-github"></i> GitHub
+									</a>
+								}
+								
+								@if(item.LiveDemoUrl == null)
+								{
+									<a href="@item.LiveDemoUrl"
+									   target="_blank"
+									   rel="noopener noreferrer"
+									   class="project-link-btn text-primary">
+										<i class="bi bi-box-arrow-up-right"></i> Canlı Demo
+									</a>
+								}
 							</div>
 						</div>
-
 					</div>
 				</div>
 			}

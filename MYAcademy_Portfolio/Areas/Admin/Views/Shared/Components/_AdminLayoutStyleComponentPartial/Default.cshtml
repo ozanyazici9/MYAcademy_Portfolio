@@ -157,6 +157,12 @@
             flex-shrink: 0;
         }
 
+        .sidebar-badge {
+            background: #fff;
+            color: #3B4A7A;        /* temanın ana rengine yakın bir ton */
+            /* diğer özellikler yukarıdakiyle aynı */
+}
+
         /* ========== MAIN WRAPPER ========== */
         #main-content-wrapper {
             margin-left: var(--sidebar-width);
@@ -226,6 +232,24 @@
         }
 
         .dropdown-item:hover { background: #F2F4F9; color: var(--primary-accent); }
+
+        .nav-badge {
+            position: absolute;
+            top: -7px;
+            right: -7px;
+            min-width: 22px;
+            height: 22px;
+            padding: 0 6px;
+            border-radius: 999px;
+            background: #3B4A7A;
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            line-height: 18px;      /* 22px yükseklik - 2x2px border */
+            text-align: center;
+            text-decoration: none;
+            border: 2px solid #fff;
+        }
 
         /* ========== BREADCRUMB / PAGE HEADER ========== */
         .page-header {

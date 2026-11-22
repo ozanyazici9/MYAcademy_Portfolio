@@ -1,4 +1,6 @@
-﻿@{
+﻿@model int
+
+@{
     var area = ViewContext.RouteData.Values["area"]?.ToString();
     var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
     // Aktif menü kontrolü
@@ -60,12 +62,21 @@
 
             <div class="nav-group-title">İletişim & Sistem</div>
 
+            <a asp-area="Admin" asp-controller="Resume" asp-action="ResumeList" class="sidebar-link @Active("Cv")">
+                <i class="bi bi-file-earmark-person"></i><span>Özgeçmiş</span>
+            </a>
+
             <a asp-area="Admin" asp-controller="Contact" asp-action="ContactList" class="sidebar-link @Active("Contact")">
                 <i class="bi bi-telephone"></i><span>İletişim</span>
             </a>
 
             <a asp-area="Admin" asp-controller="Message" asp-action="MessageList" class="sidebar-link @Active("Message")">
                 <i class="bi bi-envelope"></i><span>Mesajlar</span>
+               
+                @if (Model > 0)
+                {
+                    <span class="badge sidebar-badge rounded-pill ms-auto">@Model</span>
+                }
             </a>
 
             <a asp-area="Admin" asp-controller="Setting" asp-action="Index" class="sidebar-link @Active("Setting")">
