@@ -1,169 +1,328 @@
 ﻿@{
-    ViewData["Title"] = "Dashboard";
-    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 
-    int total = ViewBag.messageCount ?? 0;
-    int readCount = ViewBag.messageReadByTrueCount ?? 0;
-    int unreadCount = ViewBag.messageReadByFalseCount ?? 0;
-    int readPercent = total > 0 ? (int)Math.Round(readCount * 100.0 / total) : 0;
-    int unreadPercent = total > 0 ? 100 - readPercent : 0;
+	Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+
+	int total = ViewBag.messageCount ?? 0;
+	int readCount = ViewBag.messageReadByTrueCount ?? 0;
+	int unreadCount = ViewBag.messageReadByFalseCount ?? 0;
+	int readPercent = total > 0 ? (int)Math.Round(readCount * 100.0 / total) : 0;
+	int unreadPercent = total > 0 ? 100 - readPercent : 0;
+
+	var lastProjects = ViewBag.lastProjects as List<MYAcademy_Portfolio.Entities.Project> ?? new();
+	var lastCertificates = ViewBag.lastCertificates as List<MYAcademy_Portfolio.Entities.Certificate> ?? new();
+	var topTechnologies = ViewBag.topTechnologies as List<MYAcademy_Portfolio.Entities.Technology> ?? new();
+	var educations = ViewBag.educations as List<MYAcademy_Portfolio.Entities.Education> ?? new();
+	var messages = ViewBag.messages as List<MYAcademy_Portfolio.Entities.Message> ?? new();
+	var experiences = ViewBag.experiences as List<MYAcademy_Portfolio.Entities.Experience> ?? new();
+	var skills = ViewBag.skills as List<MYAcademy_Portfolio.Entities.Skill> ?? new();
+
+	var colorList = new[] { "#4f46e5", "#10b981", "#f59e0b", "#0284c7" };
 }
 
 <link rel="stylesheet" href="~/css/AdminDashboard.css" asp-append-version="true" />
 
 <div class="dash">
 
-    <!-- Başlık -->
-    <div class="dash-header">
-        <div>
-            <h1>Dashboard</h1>
-            <p>Hoş geldiniz! Portfolyo sitenizin genel durumu aşağıda.</p>
-        </div>
-        <a href="#" class="dash-btn">✉ Tüm Mesajlar</a>
-    </div>
+	<!-- Başlık -->
+	<div class="dash-header">
+		<div>
+			<h1>Dashboard</h1>
+			<p>Hoş geldiniz! Portfolyo sitenizin genel durumu aşağıda.</p>
+		</div>
+		<a asp-area="Admin" asp-controller="Message" asp-action="MessageList" class="dash-btn">✉ Tüm Mesajlar</a>
+	</div>
 
-    <!-- İstatistik kartları -->
-    <div class="dash-grid dash-stats">
-        <div class="dash-card stat">
-            <div class="stat-icon bg-indigo">✉</div>
-            <div>
-                <p class="stat-label">Toplam Mesaj</p>
-                <p class="stat-value">@total</p>
-                <div class="stat-sub">Tüm zamanlar</div>
-            </div>
-        </div>
-        <div class="dash-card stat">
-            <div class="stat-icon bg-green">✔</div>
-            <div>
-                <p class="stat-label">Okunmuş Mesaj</p>
-                <p class="stat-value">@readCount</p>
-                <div class="stat-sub">%@readPercent oranında</div>
-            </div>
-        </div>
-        <div class="dash-card stat">
-            <div class="stat-icon bg-amber">●</div>
-            <div>
-                <p class="stat-label">Okunmamış Mesaj</p>
-                <p class="stat-value">@unreadCount</p>
-                <div class="stat-sub">%@unreadPercent oranında</div>
-            </div>
-        </div>
-        <div class="dash-card stat">
-            <div class="stat-icon bg-sky">👁</div>
-            <div>
-                <p class="stat-label">Bu Ay Ziyaretçi</p>
-                <p class="stat-value">1.284</p>
-                <div class="stat-sub">Geçen aya göre +12%</div>
-            </div>
-        </div>
-    </div>
+	<!-- İstatistik kartları -->
+	<div class="dash-grid dash-stats">
 
-    <!-- Mesaj durumu + Grafik -->
-    <div class="dash-grid dash-main">
-        <div class="dash-card">
-            <h3>Mesaj Durumu</h3>
-            <div class="progress-row">
-                <div class="progress-top"><span>Okunmuş</span><span>@readCount / @total</span></div>
-                <div class="progress-bar"><div class="progress-fill fill-green" style="width:@(readPercent)%"></div></div>
-            </div>
-            <div class="progress-row">
-                <div class="progress-top"><span>Okunmamış</span><span>@unreadCount / @total</span></div>
-                <div class="progress-bar"><div class="progress-fill fill-amber" style="width:@(unreadPercent)%"></div></div>
-            </div>
-        </div>
+		<div class="dash-card stat stat-clickable">
+			<div class="stat-icon bg-indigo"><i class="bi bi-grid"></i></div>
+			<div>
+				<p class="stat-label">Proje</p>
+				<p class="stat-value">@ViewBag.projectCount</p>
+				<div class="stat-sub">@ViewBag.projectIsActiveTrueCount aktif</div>
+			</div>
+			<a asp-area="Admin" asp-controller="Project" asp-action="ProjectList"
+				class="stat-stretch" aria-label="Proje listesine git"></a>
+				<a asp-area="Admin" asp-controller="Project" asp-action="CreateProject"
+					class="stat-add" title="Yeni proje ekle" aria-label="Yeni proje ekle">
+					<i class="bi bi-plus-lg"></i>
+				</a>
+			</div>
 
-        <div class="dash-card">
-            <h3>Okunma Oranı</h3>
-            <div class="donut-wrap">
-                <div class="donut" style="background: conic-gradient(#10b981 0 @(readPercent)%, #f59e0b @(readPercent)% 100%);">
-                    <div class="donut-inner">
-                        <strong>%@readPercent</strong>
-                        <small>okundu</small>
-                    </div>
-                </div>
-                <ul class="legend">
-                    <li><i style="background:#10b981"></i> Okunmuş (@readCount)</li>
-                    <li><i style="background:#f59e0b"></i> Okunmamış (@unreadCount)</li>
-                    <li><i style="background:#4f46e5"></i> Toplam (@total)</li>
-                </ul>
-            </div>
-        </div>
-    </div>
+			<div class="dash-card stat stat-clickable">
+				<div class="stat-icon bg-green"><i class="bi bi-code-slash"></i></div>
+				<div>
+					<p class="stat-label">Yetenek</p>
+					<p class="stat-value">@ViewBag.skillCount</p>
+					<div class="stat-sub">@ViewBag.skillIsActiveTrueCount aktif</div>
+				</div>
+				<a asp-area="Admin" asp-controller="Skill" asp-action="SkillList"
+					class="stat-stretch" aria-label="Yetenek listesine git"></a>
+					<a asp-area="Admin" asp-controller="Skill" asp-action="CreateSkill"
+						class="stat-add stat-add-green" title="Yeni yetenek ekle" aria-label="Yeni yetenek ekle">
+						<i class="bi bi-plus-lg"></i>
+					</a>
+				</div>
 
-    <!-- Hızlı mesaj listesi (statik) -->
-    <div class="dash-card" style="margin-bottom:20px;">
-        <h3>Son Mesajlar <a href="#">Tümünü gör →</a></h3>
-        <div class="table-scroll">
-            <table class="dash-table">
-                <thead>
-                    <tr>
-                        <th>Gönderen</th>
-                        <th>Konu</th>
-                        <th>Tarih</th>
-                        <th>Durum</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><div class="name-cell"><span class="avatar">AY</span><div>Ahmet Yılmaz<div class="muted">ahmet@ornek.com</div></div></div></td>
-                        <td>Proje teklifi hakkında</td>
-                        <td class="muted">06.11.2026</td>
-                        <td><span class="badge badge-unread">Okunmadı</span></td>
-                    </tr>
-                    <tr>
-                        <td><div class="name-cell"><span class="avatar">EK</span><div>Elif Kaya<div class="muted">elif@ornek.com</div></div></div></td>
-                        <td>Web sitesi tasarımı</td>
-                        <td class="muted">05.11.2026</td>
-                        <td><span class="badge badge-unread">Okunmadı</span></td>
-                    </tr>
-                    <tr>
-                        <td><div class="name-cell"><span class="avatar">MD</span><div>Mehmet Demir<div class="muted">mehmet@ornek.com</div></div></div></td>
-                        <td>İş birliği önerisi</td>
-                        <td class="muted">03.11.2026</td>
-                        <td><span class="badge badge-read">Okundu</span></td>
-                    </tr>
-                    <tr>
-                        <td><div class="name-cell"><span class="avatar">ZÇ</span><div>Zeynep Çelik<div class="muted">zeynep@ornek.com</div></div></div></td>
-                        <td>Teşekkür mesajı</td>
-                        <td class="muted">01.11.2026</td>
-                        <td><span class="badge badge-read">Okundu</span></td>
-                    </tr>
-                    <tr>
-                        <td><div class="name-cell"><span class="avatar">BA</span><div>Burak Aksoy<div class="muted">burak@ornek.com</div></div></div></td>
-                        <td>Freelance iş talebi</td>
-                        <td class="muted">29.10.2026</td>
-                        <td><span class="badge badge-read">Okundu</span></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
+				<div class="dash-card stat stat-clickable">
+					<div class="stat-icon bg-sky"><i class="bi bi-briefcase"></i></div>
+					<div>
+						<p class="stat-label">Deneyim</p>
+						<p class="stat-value">@ViewBag.experienceCount</p>
+						<div class="stat-sub">Son: @ViewBag.experienceLastCompanyName</div>
+					</div>
+					<a asp-area="Admin" asp-controller="Experience" asp-action="ExperienceList"
+						class="stat-stretch" aria-label="Deneyim listesine git"></a>
+						<a asp-area="Admin" asp-controller="Experience" asp-action="CreateExperience"
+							class="stat-add stat-add-sky" title="Yeni deneyim ekle" aria-label="Yeni deneyim ekle">
+							<i class="bi bi-plus-lg"></i>
+						</a>
+					</div>
 
-    <!-- Son aktiviteler + Hızlı erişim (statik) -->
-    <div class="dash-grid dash-main">
-        <div class="dash-card">
-            <h3>Son Aktiviteler</h3>
-            <ul class="activity">
-                <li><span class="dot" style="background:#4f46e5"></span><div>Yeni bir proje eklendi: <b>E-Ticaret Sitesi</b><span class="time">2 saat önce</span></div></li>
-                <li><span class="dot" style="background:#10b981"></span><div>Hakkımda bölümü güncellendi<span class="time">Dün</span></div></li>
-                <li><span class="dot" style="background:#f59e0b"></span><div>Yeni yetenek eklendi: <b>ASP.NET Core</b><span class="time">3 gün önce</span></div></li>
-                <li><span class="dot" style="background:#0284c7"></span><div>Deneyim bilgileri düzenlendi<span class="time">1 hafta önce</span></div></li>
-            </ul>
-        </div>
+					<div class="dash-card stat stat-clickable">
+						<div class="stat-icon bg-info-subtle text-primary"><i class="bi bi-award"></i></div>
+						<div>
+							<p class="stat-label">Sertifika</p>
+							<p class="stat-value">@ViewBag.certificateCount</p>
+							<div class="stat-sub">@DateTime.Now.Year' da @ViewBag.certificateEarnedThisYearCount</div>
+						</div>
+						<a asp-area="Admin" asp-controller="Certificate" asp-action="CertificateList"
+							class="stat-stretch" aria-label="Sertifika listesine git"></a>
+							<a asp-area="Admin" asp-controller="Certificate" asp-action="CreateCertificate"
+								class="stat-add stat-add-sky" title="Yeni sertifika ekle" aria-label="Yeni sertifika ekle">
+								<i class="bi bi-plus-lg"></i>
+							</a>
+						</div>
 
-        <div class="dash-card">
-            <h3>Hızlı Erişim</h3>
-            <div class="quick-links">
-                <a href="#">📁 Projeler</a>
-                <a href="#">🛠 Yetenekler</a>
-                <a href="#">💼 Deneyimler</a>
-                <a href="#">🎓 Eğitim</a>
-                <a href="#">👤 Hakkımda</a>
-                <a href="#">✉ Mesajlar</a>
-            </div>
-        </div>
-    </div>
+						<div class="dash-card stat stat-clickable">
+							<div class="stat-icon bg-amber">✉</div>
+							<div>
+								<p class="stat-label">Okunmamış Mesaj</p>
+								<p class="stat-value">@unreadCount</p>
+								<div class="stat-sub">@total mesajdan</div>
+							</div>
+							<a asp-area="Admin" asp-controller="Message" asp-action="MessageList"
+								class="stat-stretch" aria-label="Mesaj listesine git"></a>
+							</div>
 
-</div>
+						</div>
 
+						<!-- Mesaj durumu + Grafik -->
+						<div class="dash-grid dash-main dash-main-wide">
 
+							<div class="dash-card">
+								<h3>Teknolojiler <a asp-area="Admin" asp-controller="Technology" asp-action="TechnologyList">Tümünü gör →</a></h3>
+
+								@if (topTechnologies.Any())
+								{
+									foreach (var tech in topTechnologies)
+									{
+										var fillClass = tech.Percentage >= 75 ? "fill-indigo" : tech.Percentage >= 50 ? "fill-green" : "fill-amber";
+										<div class="progress-row">
+											<div class="progress-top"><span>@tech.TechnologyName</span><span>%@tech.Percentage</span></div>
+											<div class="progress-bar"><div class="progress-fill @fillClass" style="width:@(tech.Percentage)%"></div></div>
+										</div>
+									}
+								}
+								else
+								{
+									<p class="muted">Henüz teknoloji eklenmemiş.</p>
+								}
+							</div>
+
+							<div class="dash-card">
+								<h3>Mesaj Okunma Oranı</h3>
+								<div class="donut-wrap">
+									<div class="donut" style="background: conic-gradient(#10b981 0 @(readPercent)%, #f59e0b @(readPercent)% 100%);">
+										<div class="donut-inner">
+											<strong>%@readPercent</strong>
+											<small>okundu</small>
+										</div>
+									</div>
+									<ul class="legend">
+										<li><i style="background:#10b981"></i> Okunmuş (@readCount)</li>
+										<li><i style="background:#f59e0b"></i> Okunmamış (@unreadCount)</li>
+										<li><i style="background:#4f46e5"></i> Toplam (@total)</li>
+									</ul>
+								</div>
+							</div>
+
+						</div>
+
+						<div class="dash-grid dash-main">
+							<div class="dash-card">
+								<h3>Projeler <a asp-area="Admin" asp-controller="Project" asp-action="ProjectList">Tümünü gör →</a></h3>
+
+								@if (lastProjects.Any())
+								{
+									foreach (var project in lastProjects)
+									{
+										<div class="project-row">
+											<span class="avatar project-avatar">@project.ProjectName.Substring(0, Math.Min(2, project.ProjectName.Length)).ToUpper()</span>
+											<div class="project-info">
+												<div>@project.ProjectName</div>
+												<div class="muted">
+													@string.Join(" · ", project.Technologies.Take(2).Select(t => t.TechnologyName))
+												</div>
+											</div>
+											<span class="badge @(project.IsActive ? "badge-read" : "badge-unread")">
+												@(project.IsActive ? "Aktif" : "Pasif")
+											</span>
+										</div>
+									}
+								}
+								else
+								{
+									<p class="muted">Henüz proje eklenmemiş.</p>
+								}
+							</div>
+
+							<div class="dash-card">
+								<h3>Eğitim <a asp-area="Admin" asp-controller="Education" asp-action="EducationList">Tümünü gör →</a></h3>
+
+								@if (educations.Any())
+								{
+									<ul class="activity">
+										@for (int i = 0; i < educations.Count; i++)
+										{
+											var edu = educations[i];
+											<li>
+												<span class="dot" style="background:@colorList[i % colorList.Length]"></span>
+												<div>@edu.Title <b>@edu.Duration</b><span class="time">@edu.SubTitle</span></div>
+											</li>
+										}
+									</ul>
+								}
+								else
+								{
+									<p class="muted">Henüz eğitim eklenmemiş.</p>
+								}
+							</div>
+
+							<div class="dash-card">
+								<h3>Deneyim <a asp-area="Admin" asp-controller="Experience" asp-action="ExperienceList">Tümünü gör →</a></h3>
+
+								@if (experiences.Any())
+								{
+									<ul class="activity">
+										@for (int i = 0; i < experiences.Count; i++)
+										{
+											var exp = experiences[i];
+											<li>
+												<span class="dot" style="background:@colorList[i % colorList.Length]"></span>
+												<div>@exp.CompanyName <b>@exp.Duration</b><span class="time">@exp.SideTitle</span></div>
+											</li>
+										}
+									</ul>
+								}
+								else
+								{
+									<p class="muted">Henüz eğitim eklenmemiş.</p>
+								}
+							</div>
+						</div>
+
+						<!-- Son aktiviteler + Son Mesajlar -->
+						<div class="dash-grid dash-main">
+							<div class="dash-card">
+								<h3>Son Mesajlar <a asp-area="Admin" asp-controller="Message" asp-action="MessageList">Tümünü gör →</a></h3>
+
+								@if (messages.Any())
+								{
+									<div class="table-scroll">
+										<table class="dash-table">
+											<thead>
+												<tr>
+													<th>Gönderen</th>
+													<th>Konu</th>
+													<th>Tarih</th>
+													<th>Durum</th>
+												</tr>
+											</thead>
+											<tbody>
+												@foreach (var msg in messages)
+												{
+													<tr>
+														<td><div class="name-cell"><span class="avatar">@msg.NameSurname.Substring(0, Math.Min(2, msg.NameSurname.Length)).ToUpper()</span><div>@msg.NameSurname<div class="muted">@msg.Email</div></div></div></td>
+														<td>@msg.Subject</td>
+														<td class="muted">@msg.SendDate.ToString("dd.MM.yyyy")</td>
+														<td>
+															<span class="badge @(msg.IsRead ? "badge-read" : "badge-unread")">
+																@(msg.IsRead ? "Okundu" : "Okunmadı")
+															</span>
+														</td>
+													</tr>
+												}
+											</tbody>
+										</table>
+									</div>
+								}
+							</div>
+						</div>
+
+						<div class="dash-grid dash-main">
+
+							<div class="dash-card">
+								<h3>Yetenekler <a asp-area="Admin" asp-controller="Skill" asp-action="SkillList">Tümünü gör →</a></h3>
+
+								@if (skills.Any())
+								{
+									foreach (var skill in skills)
+									{
+										<div class="project-row">
+											<span class="avatar project-avatar">@skill.SkillName.Substring(0, Math.Min(2, skill.SkillName.Length)).ToUpper()</span>
+											<div class="project-info">
+												<div>@skill.SkillName</div>
+												<div class="muted">
+													@string.Join(" · ", skill.Technologies.Take(2).Select(t => t.TechnologyName))
+												</div>
+											</div>
+											<span class="badge @(skill.IsActive ? "badge-read" : "badge-unread")">
+												@(skill.IsActive ? "Aktif" : "Pasif")
+											</span>
+										</div>
+									}
+								}
+								else
+								{
+									<p class="muted">Henüz proje eklenmemiş.</p>
+								}
+							</div>
+
+							<div class="dash-card">
+								<h3>Sertifikalar <a asp-area="Admin" asp-controller="Certificate" asp-action="CertificateList">Tümünü gör →</a></h3>
+
+								@if (lastCertificates.Any())
+								{
+									foreach (var cert in lastCertificates)
+									{
+										<div class="cert-row">
+											<span class="cert-icon"><i class="bi bi-award"></i></span>
+											<div class="cert-info">
+												<strong>@cert.CertificateName</strong>
+												<div class="muted">@cert.Organization</div>
+											</div>
+											<span class="muted cert-date">@cert.IssueYear</span>
+										</div>
+									}
+								}
+								else
+								{
+									<p class="muted">Henüz sertifika eklenmemiş.</p>
+								}
+							</div>
+
+							<div class="dash-card">
+								<h3>Hızlı Erişim</h3>
+								<div class="quick-links">
+									<a asp-area="Admin" asp-controller="Project" asp-action="ProjectList">📁 Projeler</a>
+									<a asp-area="Admin" asp-controller="Skill" asp-action="SkillList">🛠 Yetenekler</a>
+									<a asp-area="Admin" asp-controller="Experience" asp-action="ExperienceList">💼 Deneyimler</a>
+									<a asp-area="Admin" asp-controller="Education" asp-action="EducationList">🎓 Eğitim</a>
+									<a asp-area="Admin" asp-controller="About" asp-action="AboutList">👤 Hakkımda</a>
+									<a asp-area="Admin" asp-controller="Message" asp-action="MessageList">✉ Mesajlar</a>
+								</div>
+							</div>
+						</div>
+					</div>

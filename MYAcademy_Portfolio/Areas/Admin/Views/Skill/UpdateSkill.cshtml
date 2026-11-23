@@ -1,7 +1,6 @@
 ﻿@model Skill
 
 @{
-    ViewData["Title"] = "Yetenek Güncelle";
     Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 
     var allTechnologies = (List<Technology>)ViewBag.Technologies;
@@ -15,7 +14,7 @@
     <form asp-area="Admin" asp-action="UpdateSkill" method="post">
         <input type="hidden" asp-for="SkillId" />        
         <div class="form-card-header">
-            <div class="form-card-icon"><i class="bi bi-slash"></i></div>
+            <div class="form-card-icon"><i class="bi bi-code-slash"></i></div>
             <div>
                 <h5 class="mb-0 fw-bold">Yetenek Güncelle</h5>
                 <small class="text-secondary">Portfolyonda görünecek yetenek bilgilerini gir.</small>

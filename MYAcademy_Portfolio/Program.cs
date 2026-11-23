@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.StaticFiles;
 using MYAcademy_Portfolio.Context;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -22,6 +23,10 @@ app.UseRouting();
 
 app.UseAuthorization();
 
+var provider = new FileExtensionContentTypeProvider();
+provider.Mappings[".svg"] = "image/svg+xml";
+
+app.UseStaticFiles(new StaticFileOptions { ContentTypeProvider = provider });
 app.MapStaticAssets();
 
 app.UseEndpoints(endpoints =>

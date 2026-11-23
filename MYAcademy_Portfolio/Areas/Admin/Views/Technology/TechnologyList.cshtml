@@ -1,7 +1,6 @@
 ﻿@model List<Technology>
 
 @{
-    ViewData["Title"] = "Teknoloji Listesi";
     Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 }
 
@@ -11,10 +10,18 @@
             <div class="col-md-12">
                 <div class="card border-0">
                     <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div class="card-sub">
-                                Teknolojiler ile ilgili işlemleri aşağıdaki panelden yapabilirsiniz.
+                        <div class="list-head">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="list-head-icon"><i class="bi bi-cpu"></i></div>
+                                <div>
+                                    <h4 class="list-head-title">Teknoloji Listesi</h4>
+                                    <div class="list-head-sub">
+                                        Teknolojiler ile ilgili işlemleri aşağıdaki panelden yapabilirsiniz.
+                                        <span class="list-head-count">@Model.Count kayıt</span>
+                                    </div>
+                                </div>
                             </div>
+
                             <a asp-area="Admin" asp-controller="Technology" asp-action="CreateTechnology"
                                class="btn btn-accent d-inline-flex align-items-center gap-2">
                                 <i class="bi bi-plus-lg"></i>
@@ -52,7 +59,8 @@
                                         </td>
                                         <td>@item.Skill.SkillName</td>
                                         <td>
-                                            <a asp-action="@(item.IsActive ? "ChangeIsActiveToFalse" : "ChangeIsActiveToTrue")"
+                                            <a asp-area="Admin" asp-controller="Common" asp-action="ChangeIsActiveState"
+                                               asp-route-entity="Technology" asp-route-returnUrl="@Context.Request.Path"
                                                asp-route-id="@item.TechnologyId"
                                                class="badge mt-2 text-decoration-none @(item.IsActive ? "badge-read" : "badge-unread")"
                                                style="width:120px;"

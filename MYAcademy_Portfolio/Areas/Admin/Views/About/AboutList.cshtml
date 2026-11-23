@@ -1,7 +1,6 @@
 ﻿@model List<About>
 
 @{
-    ViewData["Title"] = "About Listesi";
     Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 }
 
@@ -11,14 +10,21 @@
             <div class="col-md-12">
                 <div class="card border-0">
                     <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div class="card-sub">
-                                About ile ilgili işlemleri aşağıdaki panelden yapabilirsiniz.
+                        <div class="list-head">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="list-head-icon"><i class="bi bi-person"></i></div>
+                                <div>
+                                    <h4 class="list-head-title">Hakkımda Listesi</h4>
+                                    <div class="list-head-sub">
+                                        Hakkımda ile ilgili işlemleri aşağıdaki panelden yapabilirsiniz.
+                                        <span class="list-head-count">@Model.Count kayıt</span>
+                                    </div>
+                                </div>
                             </div>
                             <a asp-area="Admin" asp-controller="About" asp-action="CreateAbout"
                                class="btn btn-accent d-inline-flex align-items-center gap-2">
                                 <i class="bi bi-plus-lg"></i>
-                                Yeni About Girişi
+                                Yeni Hakkımda Girişi
                             </a>
                         </div>
                         <table class="table table mt-3">

@@ -87,28 +87,4 @@ public class TechnologyController : Controller
         _context.SaveChanges();
         return RedirectToAction("TechnologyList");
     }
-
-    public IActionResult ChangeIsActiveToTrue(int id)
-    {
-        var technology = _context.Technologies.Find(id);
-        if (technology == null)
-        {
-            return NotFound();
-        }
-        technology.IsActive = true;
-        _context.SaveChanges();
-        return RedirectToAction("TechnologyList");
-    }
-
-    public IActionResult ChangeIsActiveToFalse(int id)
-    {
-        var technology = _context.Technologies.Find(id);
-        if (technology == null)
-        {
-            return NotFound();
-        }
-        technology.IsActive = false;
-        _context.SaveChanges();
-        return RedirectToAction("TechnologyList");
-    }
 }
