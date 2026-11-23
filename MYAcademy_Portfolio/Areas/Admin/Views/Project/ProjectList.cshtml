@@ -63,10 +63,14 @@
                                         <td>@item.GithubUrl</td>
                                         <td>@item.LiveDemoUrl</td>
                                         <td>
-                                            <span class="badge mt-2
-                                                rounded-pill @(item.IsActive ? "badge-read" : "badge-unread")" style="width:120px;">
+                                            <a asp-area="Admin" asp-controller="Common" asp-action="ChangeIsActiveState"
+                                               asp-route-entity="@typeof(Project).FullName" asp-route-returnUrl="@Context.Request.Path"
+                                               asp-route-id="@item.ProjectId"
+                                               class="badge mt-2 text-decoration-none @(item.IsActive ? "badge-read" : "badge-unread")"
+                                               style="width:120px;"
+                                               title="@(item.IsActive ? "Pasif yap" : "Aktif yap")">
                                                 @(item.IsActive ? "Aktif" : "Pasif")
-                                            </span>
+                                            </a>
                                         </td>
                                         <td>
                                             <a asp-area="Admin" asp-controller="Project" asp-action="UpdateProject" asp-route-id="@item.ProjectId"

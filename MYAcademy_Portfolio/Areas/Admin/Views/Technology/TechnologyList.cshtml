@@ -60,7 +60,7 @@
                                         <td>@item.Skill.SkillName</td>
                                         <td>
                                             <a asp-area="Admin" asp-controller="Common" asp-action="ChangeIsActiveState"
-                                               asp-route-entity="Technology" asp-route-returnUrl="@Context.Request.Path"
+                                               asp-route-entity="@typeof(Technology).FullName" asp-route-returnUrl="@Context.Request.Path"
                                                asp-route-id="@item.TechnologyId"
                                                class="badge mt-2 text-decoration-none @(item.IsActive ? "badge-read" : "badge-unread")"
                                                style="width:120px;"
