@@ -1,4 +1,6 @@
 using Microsoft.AspNetCore.StaticFiles;
+using MYAcademy_Portfolio.Areas.Admin.Services;
+using MYAcademy_Portfolio.Areas.Admin.Services.Interfaces;
 using MYAcademy_Portfolio.Context;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,6 +9,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddDbContext<PortfolioContext>();
+builder.Services.AddScoped<IImageStorageService, ImageStorageService>();
 
 var app = builder.Build();
 

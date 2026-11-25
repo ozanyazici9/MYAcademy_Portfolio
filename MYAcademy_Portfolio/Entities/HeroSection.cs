@@ -1,23 +1,16 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace MYAcademy_Portfolio.Entities;
+﻿namespace MYAcademy_Portfolio.Entities;
 
 public class HeroSection : BaseEntity
 {
     public int HeroSectionId { get; set; }
 
-    [Required(ErrorMessage = "Başlık boş bırakılamaz.")]
-    [MaxLength(150, ErrorMessage = "Başlık en fazla 150 karakter olabilir.")]
     public string Title { get; set; } = null!;
 
-    [Required(ErrorMessage = "Alt başlık boş bırakılamaz.")]
-    [MaxLength(400, ErrorMessage = "Alt başlık en fazla 400 karakter olabilir.")]
     public string SubTitle { get; set; } = null!;
 
-    [Required(ErrorMessage = "Açıklama boş bırakılamaz.")]
-    [MaxLength(700, ErrorMessage = "Açıklama en fazla 700 karakter olabilir.")]
     public string Description { get; set; } = null!;
 
-    public string ImageUrl { get; set; } = null!;
-}
+    public string OriginalImageFileName { get; set; } = null!; // "foto.png" (ekranda göstermek için)
 
+    public string StoredImageFileName { get; set; } = null!;   // "3f9a...c1.png" (diskteki gerçek ad)
+}

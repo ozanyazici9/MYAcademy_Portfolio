@@ -45,18 +45,14 @@
                                         <td>@item.OriginalFileName</td>
                                         <td>@item.UploadedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
                                         <td>
-                                            @if (item.IsActive)
-                                            {
-                                                <span class="badge mt-2 badge-read" style="width:120px;">Aktif</span>
-                                            }
-                                            else
-                                            {
-                                                <a asp-area="Admin" asp-controller="Resume" asp-action="SetActive"
-                                                   asp-route-id="@item.Id"
-                                                   class="badge mt-2 text-decoration-none badge-unread"
-                                                   style="width:120px;"
-                                                   title="Aktif yap">Pasif</a>
-                                            }
+                                            <a asp-area="Admin" asp-controller="Resume" asp-action="SetSingleActiveFromlist"
+                                               asp-route-returnUrl="@Context.Request.Path"
+                                               asp-route-id="@item.Id"
+                                               class="badge mt-2 text-decoration-none @(item.IsActive ? "badge-read" : "badge-unread")"
+                                               style="width:120px;"
+                                               title="@(item.IsActive ? "Pasif yap" : "Aktif yap")">
+                                                @(item.IsActive ? "Aktif" : "Pasif")
+                                            </a>
                                         </td>
                                         <td>
                                             <a asp-area="Admin" asp-controller="Resume" asp-action="Delete"

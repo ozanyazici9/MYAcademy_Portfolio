@@ -15,7 +15,7 @@ namespace MYAcademy_Portfolio.ViewComponents.DefaultViewComponents
 
         public IViewComponentResult Invoke()
         {
-            var experiences = _context.Experiences.Where(x => x.IsActive).Include(e => e.Skills).Include(e => e.Technologies).ToList();
+            var experiences = _context.Experiences.OrderByDescending(e => e.ExperienceId).Where(x => x.IsActive).Include(e => e.Skills).Include(e => e.Technologies).ToList();
             return View(experiences);
         }
     }

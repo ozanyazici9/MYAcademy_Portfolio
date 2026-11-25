@@ -76,4 +76,23 @@ public class AboutController : Controller
         _context.SaveChanges();
         return RedirectToAction("AboutList");
     }
+
+    public IActionResult SetSingleActiveFromlist(int id, string returnUrl)
+    {
+        var about = _context.Abouts.Find(id);
+
+        if (about == null)
+            return NotFound();
+
+        if (!about.IsActive)
+        {
+            about.IsActive = true;
+            _context.Update(about);
+            _context.SaveChanges();
+        }
+
+        _context.SetSingleActive(about, a => a.AboutId != about.AboutId);
+
+        return LocalRedirect(returnUrl);
+    }
 }

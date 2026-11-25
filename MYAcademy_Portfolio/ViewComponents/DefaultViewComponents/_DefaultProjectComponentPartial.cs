@@ -15,7 +15,7 @@ public class _DefaultProjectComponentPartial : ViewComponent
 
     public IViewComponentResult Invoke()
     {
-        var values = _context.Projects.Where(x => x.IsActive).Include(x => x.Category).ToList();
+        var values = _context.Projects.Where(x => x.IsActive).Include(x => x.Category).Include(x => x.Technologies).ToList();
         ViewBag.Categories = _context.Categories.Select(c => c.CategoryName);
         return View(values);
     }

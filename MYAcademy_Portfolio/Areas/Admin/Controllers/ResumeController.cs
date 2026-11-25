@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using MYAcademy_Portfolio.Areas.Admin.Models;
 using MYAcademy_Portfolio.Context;
+using MYAcademy_Portfolio.Context.ContextExtensions;
 using MYAcademy_Portfolio.Entities;
 using System.Text;
 
@@ -81,19 +82,23 @@ public class ResumeController : Controller
         return RedirectToAction(nameof(ResumeList));
     }
 
-    public async Task<IActionResult> SetActive(int id)
+    public IActionResult SetSingleActiveFromlist(int id, string returnUrl)
     {
-        var resume = await _context.Resumes.FindAsync(id);
-        if (resume == null) return NotFound();
+        var resume = _context.Resumes.Find(id);
 
-        await _context.Resumes
-            .Where(x => x.IsActive)
-            .ExecuteUpdateAsync(s => s.SetProperty(x => x.IsActive, false));
+        if (resume == null)
+            return NotFound();
 
-        resume.IsActive = true;
-        await _context.SaveChangesAsync();
+        if (!resume.IsActive)
+        {
+            resume.IsActive = true;
+            _context.Update(resume);
+            _context.SaveChanges();
+        }
 
-        return RedirectToAction(nameof(ResumeList));
+        _context.SetSingleActive(resume, r => r.Id != resume.Id);
+
+        return LocalRedirect(returnUrl);
     }
 
     public async Task<IActionResult> Delete(int id)

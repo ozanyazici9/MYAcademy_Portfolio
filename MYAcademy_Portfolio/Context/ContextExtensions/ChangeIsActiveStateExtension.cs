@@ -7,7 +7,7 @@ public static class ChangeIsActiveStateExtensions
     public static bool ChangeIsActiveState(
      this DbContext context,
      int id,
-     Type entityType)
+     Type entityType, bool singleActive = false)
     {
         var entity = context.Find(entityType, id);
 

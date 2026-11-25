@@ -1,19 +1,20 @@
-﻿@model HeroSection
+﻿@model HeroSectionViewModel
 
 @{
     Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+    var hasImage = !string.IsNullOrEmpty(Model?.StoredImageFileName);
 }
 
 <link rel="stylesheet" href="~/css/Create-Update.css" asp-append-version="true" />
 
 <div class="form-card">
-    <form asp-area="Admin" asp-action="UpdateHeroSection" method="post">
+    <form asp-area="Admin" asp-controller="HeroSection" asp-action="UpdateHeroSection" method="post" enctype="multipart/form-data">
         <input type="hidden" asp-for="HeroSectionId" />
         <div class="form-card-header">
             <div class="form-card-icon"><i class="bi bi-layout-text-window-reverse"></i></div>
             <div>
-                <h5 class="mb-0 fw-bold">Hero Bölümünü Güncelle</h5>
-                <small class="text-secondary">Portfolyonda görünecek hero section bilgilerini güncelle.</small>
+                <h5 class="mb-0 fw-bold">Hero Section Güncelle</h5>
+                <small class="text-secondary">Portfolyonda görünecek hero section bilgilerini gir.</small>
             </div>
         </div>
 
@@ -40,12 +41,32 @@
                 </div>
 
                 <div class="col-md-6">
-                    <label asp-for="ImageUrl" class="form-label">Görsel URL <span class="req">*</span></label>
-                    <div class="input-icon-wrap">
-                        <i class="bi bi-image"></i>
-                        <input asp-for="ImageUrl" class="form-control" placeholder="Örn: https://example.com/image.jpg" required />
+                    <label asp-for="ImageFile" class="form-label">Hero Section Görseli <span class="req">*</span></label>
+
+                    <div class="image-field">
+                        <div class="image-preview-box">
+                            <img id="imagePreview"
+                                 src="@(hasImage ? Url.Content("~/img/hero/" + Model.StoredImageFileName) : "")"
+                                 alt="Önizleme"
+                                 class="@(hasImage ? "" : "d-none")" />
+                            <div id="previewPlaceholder" class="preview-placeholder @(hasImage ? "d-none" : "")">
+                                <i class="bi bi-image"></i>
+                                <span>Önizleme</span>
+                            </div>
+                        </div>
+
+                        <div class="image-field-inputs">
+                            <div class="input-icon-wrap">
+                                <i class="bi bi-image"></i>
+                                <input asp-for="ImageFile" type="file" accept="image/*"
+                                       class="form-control" id="ImageFile" />
+                            </div>
+                            <div class="form-text" id="fileInfo">Henüz resim seçilmedi.</div>
+                            <div class="form-text">JPG, PNG, WEBP veya GIF. En fazla 5 MB.</div>
+                            <span asp-validation-for="ImageFile" class="text-danger"></span>
+                            <input type="hidden" asp-for="StoredImageFileName" />
+                        </div>
                     </div>
-                    <span asp-validation-for="ImageUrl"></span>
                 </div>
 
                 <div class="col-md-6">

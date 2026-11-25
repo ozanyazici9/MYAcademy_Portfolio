@@ -18,7 +18,7 @@ namespace MYAcademy_Portfolio.ViewComponents.DefaultViewComponents
             ViewBag.Title = values.Title;
             ViewBag.Subtitle = values.SubTitle;
             ViewBag.Description = values.Description;
-            ViewBag.ImageUrl = values.ImageUrl;
+            ViewBag.StoredImageFileName = values.StoredImageFileName;
 
             var contact = _context.Contacts.FirstOrDefault();
             return View(contact);

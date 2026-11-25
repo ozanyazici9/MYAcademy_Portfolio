@@ -48,7 +48,12 @@
                                 {
                                     <tr>
                                         <td>@item.ProjectId</td>
-                                        <td><img src="@item.ImageUrl" alt="Project Image" style="width: 100px; height: auto;" /></td>
+                                        <td>
+                                            <img src="~/img/project/@item.StoredImageFileName"
+                                                 alt="@item.OriginalImageFileName"
+                                                 title="@item.OriginalImageFileName"
+                                                 style="width: 100px; height: auto;" />
+                                        </td>
                                         <td>@item.ProjectName</td>
                                         <td>@item.Category?.CategoryName</td>
                                         <td>

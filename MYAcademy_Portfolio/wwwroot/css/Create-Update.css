@@ -227,4 +227,48 @@
     .input-icon-wrap .form-select {
         padding-left: 2.5rem; /* ikonun genişliğine göre ayarla */
     }
+    /* Upload Image Önizleme */
+
+    .image-field {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .image-preview-box {
+        width: 200px;
+        height: 130px;
+        flex-shrink: 0;
+        border: 2px dashed rgba(128, 128, 128, 0.4);
+        border-radius: 10px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .image-preview-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .preview-placeholder {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        color: #8a8f98;
+        font-size: 0.8rem;
+    }
+
+        .preview-placeholder i {
+            font-size: 1.8rem;
+        }
+
+    .image-field-inputs {
+        flex: 1;
+        min-width: 220px;
+    }
 }

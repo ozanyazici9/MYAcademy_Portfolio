@@ -88,4 +88,23 @@ public class ContactController : Controller
 
         return RedirectToAction("ContactList");
     }
+
+    public IActionResult SetSingleActiveFromlist(int id, string returnUrl)
+    {
+        var contact = _context.Contacts.Find(id);
+
+        if (contact == null)
+            return NotFound();
+
+        if (!contact.IsActive)
+        {
+            contact.IsActive = true;
+            _context.Update(contact);
+            _context.SaveChanges();
+        }
+
+        _context.SetSingleActive(contact, c => c.ContactId != contact.ContactId);
+
+        return LocalRedirect(returnUrl);
+    }
 }

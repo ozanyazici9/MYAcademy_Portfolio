@@ -26,6 +26,16 @@
             <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
 
             <div class="row g-4">
+
+             <div class="col-lg-4 col-md-6">
+                    <label asp-for="CompanyName" class="form-label">Şirket Adı <span class="req">*</span></label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-building"></i>
+                        <input asp-for="CompanyName" class="form-control" placeholder="Örn: Aselsan" required />
+                    </div>
+                    <span asp-validation-for="CompanyName"></span>
+                </div>
+
                 <div class="col-lg-4 col-md-6">
                     <label asp-for="Title" class="form-label">Pozisyon / Ünvan <span class="req">*</span></label>
                     <div class="input-icon-wrap">
@@ -36,16 +46,7 @@
                 </div>
 
                 <div class="col-lg-4 col-md-6">
-                    <label asp-for="CompanyName" class="form-label">Şirket Adı <span class="req">*</span></label>
-                    <div class="input-icon-wrap">
-                        <i class="bi bi-building"></i>
-                        <input asp-for="CompanyName" class="form-control" placeholder="Örn: Aselsan" required />
-                    </div>
-                    <span asp-validation-for="CompanyName"></span>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <label asp-for="SideTitle" class="form-label">Alt Başlık</label>
+                    <label asp-for="SideTitle" class="form-label">Yan Başlık / Sektör</label>
                     <div class="input-icon-wrap">
                         <i class="bi bi-geo-alt"></i>
                         <input asp-for="SideTitle" class="form-control" placeholder="Örn: İstanbul / Hibrit" />
@@ -81,8 +82,8 @@
                     <label class="form-label">Durum</label>
                     <div class="status-box">
                         <div>
-                            <div class="fw-semibold" style="font-size: 0.86rem;">Halen burada çalışıyorum</div>
-                            <small class="text-secondary">Aktif ise portfolyoda "Devam Ediyor" olarak görünür.</small>
+                            <div class="fw-semibold" style="font-size: 0.86rem;">Portfolyoda gözüksün mü?</div>
+                            <small class="text-secondary">Aktif ise portfolyoda görünür.</small>
                         </div>
                         <div class="form-check form-switch m-0">
                             <input asp-for="IsActive" class="form-check-input" type="checkbox" role="switch" />

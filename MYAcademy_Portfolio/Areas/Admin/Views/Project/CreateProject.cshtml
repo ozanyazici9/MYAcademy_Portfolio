@@ -1,15 +1,16 @@
-﻿@model Project
+﻿@model ProjectViewModel
 
 @{
     Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 
-    var selectedIds = ViewBag.SelectedTechnologyIds ?? new List<int>();
+    var selectedIds = (ViewBag.SelectedTechnologyIds as List<int>) ?? new List<int>();
+    var hasImage = !string.IsNullOrEmpty(Model?.StoredImageFileName);
 }
 
 <link rel="stylesheet" href="~/css/Create-Update.css" asp-append-version="true" />
 
 <div class="form-card">
-    <form asp-area="Admin" asp-action="CreateProject" method="post">
+    <form asp-area="Admin" asp-action="CreateProject" method="post" enctype="multipart/form-data">
 
         <div class="form-card-header">
             <div class="form-card-icon"><i class="bi bi-grid"></i></div>
@@ -23,7 +24,7 @@
             <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
 
             <div class="row g-4">
-                <div class="col-lg-4 col-md-6">
+                <div class="col-md-6">
                     <label asp-for="ProjectName" class="form-label">Proje Adı <span class="req">*</span></label>
                     <div class="input-icon-wrap">
                         <i class="bi bi-folder2-open"></i>
@@ -32,7 +33,7 @@
                     <span asp-validation-for="ProjectName"></span>
                 </div>
 
-                <div class="col-lg-4 col-md-6">
+                <div class="col-md-6">
                     <label asp-for="CategoryId" class="form-label">Kategori <span class="req">*</span></label>
                     <div class="input-icon-wrap">
                         <i class="bi bi-tags"></i>
@@ -45,16 +46,36 @@
                     <span asp-validation-for="CategoryId"></span>
                 </div>
 
-                <div class="col-lg-4 col-md-6">
-                    <label asp-for="ImageUrl" class="form-label">Görsel URL <span class="req">*</span></label>
-                    <div class="input-icon-wrap">
-                        <i class="bi bi-image"></i>
-                        <input asp-for="ImageUrl" class="form-control" placeholder="Örn: https://example.com/image.jpg" required />
+                <div class="col-md-6">
+                    <label asp-for="ImageFile" class="form-label">Proje Görseli <span class="req">*</span></label>
+
+                    <div class="image-field">
+                        <div class="image-preview-box">
+                            <img id="imagePreview"
+                                 src="@(hasImage ? Url.Content("~/img/project/" + Model.StoredImageFileName) : "")"
+                                 alt="Önizleme"
+                                 class="@(hasImage ? "" : "d-none")" />
+                            <div id="previewPlaceholder" class="preview-placeholder @(hasImage ? "d-none" : "")">
+                                <i class="bi bi-image"></i>
+                                <span>Önizleme</span>
+                            </div>
+                        </div>
+
+                        <div class="image-field-inputs">
+                            <div class="input-icon-wrap">
+                                <i class="bi bi-image"></i>
+                                <input asp-for="ImageFile" type="file" accept="image/*"
+                                       class="form-control" id="ImageFile" />
+                            </div>
+                            <div class="form-text" id="fileInfo">Henüz resim seçilmedi.</div>
+                            <div class="form-text">JPG, PNG, WEBP veya GIF. En fazla 5 MB.</div>
+                            <span asp-validation-for="ImageFile" class="text-danger"></span>
+                            <input type="hidden" asp-for="StoredImageFileName" />
+                        </div>
                     </div>
-                    <span asp-validation-for="ImageUrl"></span>
                 </div>
 
-                <div class="col-lg-4 col-md-6">
+                <div class="col-md-6">
                     <label asp-for="GithubUrl" class="form-label">GitHub URL</label>
                     <div class="input-icon-wrap">
                         <i class="bi bi-github"></i>
@@ -63,7 +84,7 @@
                     <span asp-validation-for="GithubUrl"></span>
                 </div>
 
-                <div class="col-lg-4 col-md-6">
+                <div class="col-md-6">
                     <label asp-for="LiveDemoUrl" class="form-label">Canlı Demo URL</label>
                     <div class="input-icon-wrap">
                         <i class="bi bi-globe2"></i>
@@ -72,7 +93,7 @@
                     <span asp-validation-for="LiveDemoUrl"></span>
                 </div>
 
-                <div class="col-lg-4 col-md-6">
+                <div class="col-md-6">
                     <label class="form-label">Durum</label>
                     <div class="status-box">
                         <div>

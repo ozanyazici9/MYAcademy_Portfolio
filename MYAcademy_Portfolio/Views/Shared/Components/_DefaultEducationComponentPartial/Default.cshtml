@@ -17,9 +17,11 @@
 				<div class="timeline-item row align-items-center g-4 reveal-on-scroll">
 					<div class="col-lg-6 @(isEven ? "timeline-left order-2 order-lg-1" : "timeline-right order-lg-2")">
 						<div class="timeline-content-card">
-							<span class="badge-year @(isEven ? "bg-icon-purple" : "bg-icon-mint") mb-2">
-								<i class="bi bi-calendar3"></i> @item.Duration
-							</span>
+							<div class="mb-3">
+								<span class="badge-year @(isEven ? "bg-icon-purple" : "bg-icon-mint")">
+									<i class="bi bi-calendar3"></i> @item.Duration
+								</span>
+							</div> <br />
 							<h4 class="fs-5 fw-bold mb-1">@item.Title</h4>
 							<div class="text-primary fw-semibold small mb-2">@item.SubTitle</div>
 							<p class="text-secondary small mb-3">
