@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using MYAcademy_Portfolio.Context;
 using MYAcademy_Portfolio.Context.ContextExtensions;
 using MYAcademy_Portfolio.Entities;
@@ -6,6 +7,7 @@ using MYAcademy_Portfolio.Entities;
 namespace MYAcademy_Portfolio.Areas.Admin.Controllers;
 
 [Area("Admin")]
+[Authorize]
 public class ContactController : Controller
 {
     private readonly PortfolioContext _context;

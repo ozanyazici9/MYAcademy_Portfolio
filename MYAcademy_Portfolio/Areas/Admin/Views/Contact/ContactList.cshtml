@@ -27,7 +27,7 @@
                                 Yeni İletişim Girişi
                             </a>
                         </div>
-                        <table class="table table mt-3">
+                        <table class="table mt-3">
                             <thead>
                                 <tr>
                                     <th scope="col">#</th>
@@ -47,18 +47,33 @@
                                 {
                                     <tr>
                                         <td>@item.ContactId</td>
-                                        <td>@item.Email</td>
-                                        <td>@item.GithubUrl</td>
-                                        <td>@item.LinkedinUrl</td>
-                                        <td>@item.Location</td>
-                                        <td>@item.Description</td>
-                                        <td>@item.SubDescription</td>
+                                        <td class="cell-truncate" title="@item.Email">
+                                            @if (!string.IsNullOrEmpty(item.Email))
+                                            {
+                                                <a href="mailto:@item.Email">@item.Email</a>
+                                            }
+                                        </td>
+                                        <td class="cell-truncate" title="@item.GithubUrl">
+                                            @if (!string.IsNullOrEmpty(item.GithubUrl))
+                                            {
+                                                <a href="@item.GithubUrl" target="_blank">@item.GithubUrl</a>
+                                            }
+                                        </td>
+                                        <td class="cell-truncate" title="@item.LinkedinUrl">
+                                            @if (!string.IsNullOrEmpty(item.LinkedinUrl))
+                                            {
+                                                <a href="@item.LinkedinUrl" target="_blank">@item.LinkedinUrl</a>
+                                            }
+                                        </td>
+                                        <td title="@item.Location">@item.Location</td>
+                                        <td class="cell-truncate" title="@item.Description">@item.Description</td>
+                                        <td class="cell-truncate" title="@item.SubDescription">@item.SubDescription</td>
                                          <td>
                                             <a asp-area="Admin" asp-controller="Contact" asp-action="SetSingleActiveFromlist"
                                                asp-route-returnUrl="@Context.Request.Path"
                                                asp-route-id="@item.ContactId"
                                                class="badge mt-2 text-decoration-none @(item.IsActive ? "badge-read" : "badge-unread")"
-                                               style="width:120px;"
+                                               style="width:90px;"
                                                title="@(item.IsActive ? "Pasif yap" : "Aktif yap")">
                                                 @(item.IsActive ? "Aktif" : "Pasif")
                                             </a>

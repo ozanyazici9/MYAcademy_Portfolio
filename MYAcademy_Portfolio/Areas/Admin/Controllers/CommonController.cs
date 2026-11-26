@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using MYAcademy_Portfolio.Context;
 using MYAcademy_Portfolio.Context.ContextExtensions;
 
 namespace MYAcademy_Portfolio.Areas.Admin.Controllers;
 
 [Area("Admin")]
+[Authorize]
 public class CommonController : Controller
 {
     private readonly PortfolioContext _context;

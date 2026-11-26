@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using MYAcademy_Portfolio.Areas.Admin.Models;
 using MYAcademy_Portfolio.Context;
 
 namespace MYAcademy_Portfolio.Areas.Admin.Controllers;
 
 [Area("Admin")]
+[Authorize]
 public class MessageController : Controller
 {
     private readonly PortfolioContext _context;

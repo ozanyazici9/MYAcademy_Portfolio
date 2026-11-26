@@ -566,4 +566,11 @@
             grid-template-columns: 1fr;
         }
     }
+
+    .cell-truncate {
+        max-width: 180px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 }

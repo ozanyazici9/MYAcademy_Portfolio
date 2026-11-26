@@ -1,13 +1,21 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using MYAcademy_Portfolio.Entities;
 
 namespace MYAcademy_Portfolio.Context;
 
-public class PortfolioContext : DbContext
+public class PortfolioContext : IdentityDbContext<AppUser>
 {
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         optionsBuilder.UseSqlServer("Server =.\\SQLEXPRESS; Database = PortfolioDbNight; Trusted_Connection = True; TrustServerCertificate = True");
+    }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder); // Identity tabloları için şart
+        // varsa kendi Fluent API ayarların buraya
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(PortfolioContext).Assembly);
     }
 
     public DbSet<Education> Educations { get; set; }

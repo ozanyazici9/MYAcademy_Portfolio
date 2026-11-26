@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MYAcademy_Portfolio.Areas.Admin.Models;
 using MYAcademy_Portfolio.Context;
@@ -9,6 +10,7 @@ using System.Text;
 namespace MYAcademy_Portfolio.Areas.Admin.Controllers;
 
 [Area("Admin")]
+[Authorize]
 public class ResumeController : Controller
 {
     private const long MaxFileSize = 5 * 1024 * 1024; // 5 MB

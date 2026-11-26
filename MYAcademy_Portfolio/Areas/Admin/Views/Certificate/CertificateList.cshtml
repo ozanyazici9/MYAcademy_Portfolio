@@ -28,7 +28,7 @@
                                 Yeni Sertifika Girişi
                             </a>
                         </div>
-                        <table class="table table mt-3">
+                        <table class="table mt-3">
                             <thead>
                                 <tr>
                                     <th scope="col">#</th>
@@ -49,7 +49,12 @@
                                         <td>@item.CertificateName</td>
                                         <td>@item.IssueYear</td>
                                         <td>@item.Organization</td>
-                                        <td>@item.CertificateUrl</td>
+                                        <td class="cell-truncate" title="@item.CertificateUrl">
+                                            @if (!string.IsNullOrEmpty(item.CertificateUrl))
+                                            {
+                                                <a href="@item.CertificateUrl" target="_blank">@item.CertificateUrl</a>
+                                            }
+                                        </td>
                                         <td>
                                             <a asp-area="Admin" asp-controller="Common" asp-action="ChangeIsActiveState"
                                                asp-route-entity="@typeof(Certificate).FullName" asp-route-returnUrl="@Context.Request.Path"

@@ -1,0 +1,48 @@
+﻿body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 20% 20%, #1e3a8a 0%, #0f172a 55%, #020617 100%);
+}
+
+.login-card {
+    max-width: 420px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 1.25rem;
+    background: rgba(255,255,255,.96);
+    box-shadow: 0 25px 60px rgba(0,0,0,.45);
+}
+
+.brand-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 1.8rem;
+    color: #fff;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    box-shadow: 0 10px 25px rgba(79,70,229,.45);
+}
+
+.form-control:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 .2rem rgba(99,102,241,.2);
+}
+
+.btn-login {
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    border: 0;
+    color: #fff;
+    font-weight: 600;
+    padding: .75rem;
+    transition: transform .15s, box-shadow .15s;
+}
+
+    .btn-login:hover {
+        color: #fff;
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(79,70,229,.4);
+    }
+
+.toggle-pass {
+    cursor: pointer;
+}

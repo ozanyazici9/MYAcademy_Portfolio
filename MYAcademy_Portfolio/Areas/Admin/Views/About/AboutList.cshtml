@@ -27,7 +27,7 @@
                                 Yeni Hakkımda Girişi
                             </a>
                         </div>
-                        <table class="table table mt-3">
+                        <table class="table mt-3">
                             <thead>
                                 <tr>
                                     <th scope="col">#</th>
@@ -54,7 +54,7 @@
                                         <td>@item.JobTitle</td>
                                         <td>@item.Expert</td>
                                         <td>@item.OpenToWork</td>
-                                        <td>@item.Description</td>
+                                        <td class="cell-truncate" title="@item.Description">@item.Description</td>
                                         <td>
                                             <a asp-area="Admin" asp-controller="About" asp-action="SetSingleActiveFromlist"
                                                asp-route-returnUrl="@Context.Request.Path"

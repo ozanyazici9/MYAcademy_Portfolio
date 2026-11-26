@@ -27,7 +27,7 @@
                                 Yeni Proje Girişi
                             </a>
                         </div>
-                        <table class="table table mt-3">
+                        <table class="table mt-3">
                             <thead>
                                 <tr>
                                     <th scope="col">#</th>
@@ -64,15 +64,25 @@
                                                 }
                                             </div>
                                         </td>
-                                        <td>@item.Description</td>
-                                        <td>@item.GithubUrl</td>
-                                        <td>@item.LiveDemoUrl</td>
+                                        <td class="cell-truncate" title="@item.Description">@item.Description</td>
+                                        <td class="cell-truncate" title="@item.GithubUrl">
+                                            @if (!string.IsNullOrEmpty(item.GithubUrl))
+                                            {
+                                                <a href="@item.GithubUrl" target="_blank">@item.GithubUrl</a>
+                                            }
+                                        </td>
+                                        <td class="cell-truncate" title="@item.LiveDemoUrl">
+                                            @if (!string.IsNullOrEmpty(item.LiveDemoUrl))
+                                            {
+                                                <a href="@item.LiveDemoUrl" target="_blank">@item.LiveDemoUrl</a>
+                                            }
+                                        </td>
                                         <td>
                                             <a asp-area="Admin" asp-controller="Common" asp-action="ChangeIsActiveState"
                                                asp-route-entity="@typeof(Project).FullName" asp-route-returnUrl="@Context.Request.Path"
                                                asp-route-id="@item.ProjectId"
                                                class="badge mt-2 text-decoration-none @(item.IsActive ? "badge-read" : "badge-unread")"
-                                               style="width:120px;"
+                                               style="width:90px;"
                                                title="@(item.IsActive ? "Pasif yap" : "Aktif yap")">
                                                 @(item.IsActive ? "Aktif" : "Pasif")
                                             </a>

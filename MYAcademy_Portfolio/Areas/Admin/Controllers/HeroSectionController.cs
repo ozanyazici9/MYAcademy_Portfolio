@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using MYAcademy_Portfolio.Areas.Admin.Models;
 using MYAcademy_Portfolio.Areas.Admin.Services.Interfaces;
 using MYAcademy_Portfolio.Context;
@@ -8,6 +9,7 @@ using MYAcademy_Portfolio.Entities;
 namespace MYAcademy_Portfolio.Areas.Admin.Controllers;
 
 [Area("Admin")]
+[Authorize]
 public class HeroSectionController : Controller
 {
     private readonly PortfolioContext _context;

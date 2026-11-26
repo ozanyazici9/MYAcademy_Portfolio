@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MYAcademy_Portfolio.Areas.Admin.Models;
 using MYAcademy_Portfolio.Areas.Admin.Services.Interfaces;
@@ -8,6 +9,7 @@ using MYAcademy_Portfolio.Entities;
 namespace MYAcademy_Portfolio.Areas.Admin.Controllers;
 
 [Area("Admin")]
+[Authorize]
 public class ProjectController : Controller
 {
     private readonly PortfolioContext _context;
@@ -69,7 +71,8 @@ public class ProjectController : Controller
             GithubUrl = projectVm.GithubUrl,
             LiveDemoUrl = projectVm.LiveDemoUrl,
             CategoryId = projectVm.CategoryId,
-            Technologies = selectedTechnologies
+            Technologies = selectedTechnologies,
+            IsActive = projectVm.IsActive,
         });
 
         _context.SaveChanges();

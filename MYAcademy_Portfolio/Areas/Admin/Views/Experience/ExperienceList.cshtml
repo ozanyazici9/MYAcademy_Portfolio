@@ -27,12 +27,12 @@
                                 Yeni Deneyim Girişi
                             </a>
                         </div>
-                        <table class="table table mt-3">
+                        <table class="table mt-3">
                             <thead>
                                 <tr>
                                     <th scope="col">#</th>
                                     <th scope="col">Şirket</th>
-                                    <th scope="col">Alt Başlık</th>
+                                    <th scope="col">Sektör</th>
                                     <th scope="col">Açıklama</th>
                                     <th scope="col">Başlık</th>
                                     <th scope="col">Yetenekler</th>
@@ -51,7 +51,7 @@
                                         <td>@item.ExperienceId</td>
                                         <td>@item.CompanyName</td>
                                         <td>@item.SideTitle</td>
-                                        <td>@item.Description</td>
+                                        <td class="cell-truncate" title="@item.Description">@item.Description</td>
                                         <td>@item.Title</td>
                                         <td>
                                             <div class="d-flex flex-wrap gap-1">
@@ -76,7 +76,7 @@
                                                asp-route-entity="@typeof(Experience).FullName" asp-route-returnUrl="@Context.Request.Path"
                                                asp-route-id="@item.ExperienceId"
                                                class="badge mt-2 text-decoration-none @(item.IsActive ? "badge-read" : "badge-unread")"
-                                               style="width:120px;"
+                                               style="width:90px;"
                                                title="@(item.IsActive ? "Pasif yap" : "Aktif yap")">
                                                 @(item.IsActive ? "Aktif" : "Pasif")
                                             </a>
