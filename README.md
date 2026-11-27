@@ -7,6 +7,8 @@ ASP.NET Core MVC ile geliştirilmiş, yönetilebilir kişisel portfolyo sitesi. 
 ![EF Core](https://img.shields.io/badge/EF%20Core-SQL%20Server-blue)
 ![Identity](https://img.shields.io/badge/Auth-ASP.NET%20Core%20Identity-green)
 
+🌐 **Canlı Demo:** [ozanyazici.com.tr](https://ozanyazici.com.tr/)
+
 ## Özellikler
 
 ### Ziyaretçi tarafı
@@ -116,6 +118,7 @@ MYAcademy_Portfolio/
 ## İletişim
 
 **Ozan Yazıcı**
+Web: [ozanyazici.com.tr](https://ozanyazici.com.tr/)
 GitHub: [@ozanyazici9](https://github.com/ozanyazici9)
 
 ---

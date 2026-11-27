@@ -6,9 +6,9 @@ namespace MYAcademy_Portfolio.Context;
 
 public class PortfolioContext : IdentityDbContext<AppUser>
 {
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+
+    public PortfolioContext(DbContextOptions<PortfolioContext> options) : base(options)
     {
-        optionsBuilder.UseSqlServer("Server =.\\SQLEXPRESS; Database = PortfolioDbNight; Trusted_Connection = True; TrustServerCertificate = True");
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

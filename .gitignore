@@ -363,3 +363,12 @@ MigrationBackup/
 FodyWeavers.xsd**/UserConfig.cs
 
 **/UserConfig.cs
+
+# Canlı ortam ayarları (şifre içerir)
+appsettings.Production.json
+
+# Data Protection anahtarları
+keys/
+
+# Yayın çıktısı
+publish/
